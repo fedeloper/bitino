@@ -1,0 +1,19 @@
+{
+ "label": "oneplus-open (e3698ea7) cpu7",
+ "isa": "arm64-neon",
+ "model": "artifacts/ab-bnn-imagenet-reactnet18/model.bitino",
+ "model_sha256": "16342361888355ce200e69de2fa7dae88a7d806b7549ea6bf90ffe0e17edc748",
+ "tabv2": {
+  "repo": "https://github.com/fpgasystems/FasterTNN",
+  "commit": "95de88bca9461588303051674c23d89cf853f488"
+ },
+ "bitino_commit": "e8e8c358ae99eea90fad2c5b3b5728a2f14dddf8",
+ "bitino_bench_sha256": "38c1577a1c71329a61a04a07231373b13841fe699fd40df2dab68b7d3e86c501",
+ "tabv2_arrays": "small (patch --small-arrays)",
+ "tabv2_binaries_sha256": {
+  "b1": "65c2e139623f08d30c0e7ebec5d6a6ff43f7288c7287fe76c13f36a5e613f945",
+  "b8": "0c7175e23510331fb0ce36f41916949e684c50d1d8f4717a09aa99b7b2607819"
+ },
+ "tabv2_flags": "NDK r27 clang -O3 -DARM_NEON -march=armv8.2-a+dotprod -flax-vector-conversions -Wno-implicit-int",
+ "tabv2_correctness_test": "passed (TABv2 `final bnn test` on the phone, batch 1 and 8, all 7 shapes)"
+}

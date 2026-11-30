@@ -6,8 +6,8 @@ All notable changes to Bitino. Dates are UTC.
 
 ### Added
 - **Comparison with TABv2** (IEEE TVLSI 2026), per layer on ReActNet-18's 16 binary convolutions, 1 thread: Bitino
-  is 3.4× faster on the Cortex-X3, 2.3× on the A715, 3.7× on the A510 (OnePlus Open) and 3.3× on x86 AVX2, and faster
-  on every shape. TABv2 runs its own code at a pinned commit; its correctness test passes on every core. ([docs/comparison-tabv2.md](docs/comparison-tabv2.md), `scripts/h2h_tabv2.sh`, `reports/h2h_tabv2/`)
+  is 3.4× faster on the Cortex-X3, 2.3× on the A715, 3.7× on the A510 (OnePlus Open), 2.4× on the Cortex-A75
+  (moto e13) and 3.3× on x86 AVX2, and faster on every shape. TABv2 runs its own code at a pinned commit; its correctness test passes on every core. ([docs/comparison-tabv2.md](docs/comparison-tabv2.md), `scripts/h2h_tabv2.sh`, `reports/h2h_tabv2/`)
 - **Thread pool for phones with big and little cores.** Each thread's share of a layer is sized to its measured
   speed, slow cores stop claiming work when the fast ones would finish first, and each layer's thread count is tuned
   during the first runs of a session (`auto_threads`, on by default; `BITINO_AUTO_THREADS=0` turns it off). Median

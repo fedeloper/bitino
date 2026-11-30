@@ -1,0 +1,1129 @@
+{
+ "bitino_version": "0.1.0",
+ "build": {
+  "compiler": "Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) Clang 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)",
+  "flags": "-g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O3 -DNDEBUG  -Wall -Wextra -Wno-unused-parameter -ffp-contract=off -march=armv8.2-a+dotprod",
+  "type": "Release"
+ },
+ "config": {
+  "affinity": "7",
+  "affinity_errors": 0,
+  "auto_threads": {
+   "all_threads_run_ms": 0,
+   "enabled": true,
+   "node_threads": {
+    "1": 29
+   },
+   "tuned_run_ms": 0,
+   "tuning_runs": 0
+  },
+  "bit_outputs": true,
+  "fuse": true,
+  "host_epilogues": true,
+  "iterations": 100,
+  "nodes": 29,
+  "parallel_for_per_run": 45,
+  "plan_rewrites": {
+   "absorbed_nodes": 64,
+   "aliased_reshapes": 0,
+   "bit_outputs": 0,
+   "folded_thresholds": 16,
+   "fused_nodes": 3,
+   "hosted_epilogues": 13,
+   "i8_absorbed_luts": 0,
+   "i8_add_twins": 0,
+   "i8_bit_outputs": 0,
+   "i8_composed_luts": 0,
+   "i8_folded_luts": 0,
+   "i8_interval_folds": 0,
+   "i8_lut_twins": 0,
+   "i8_merged_nodes": 0,
+   "i8_removed_luts": 0,
+   "runtime_thresholds": 0,
+   "shared_binarizations": 0
+  },
+  "pool_dispatches_per_run": 0,
+  "pool_threads": 1,
+  "prewarm": {
+   "cpus": 1,
+   "max_ms": 1000,
+   "ms": 0.370834,
+   "pinned": 1
+  },
+  "profile": true,
+  "reuse_memory": true,
+  "spin_run": true,
+  "spin_us": 0,
+  "stage": "all",
+  "threads": 1,
+  "unpinned_threads_after": 0,
+  "warmup": 20,
+  "warmup_runs": 20
+ },
+ "cpu_freq_after": [
+  {
+   "cpu": 0,
+   "cur_khz": 672000,
+   "max_khz": 2016000
+  },
+  {
+   "cpu": 1,
+   "cur_khz": 672000,
+   "max_khz": 2016000
+  },
+  {
+   "cpu": 2,
+   "cur_khz": 672000,
+   "max_khz": 2016000
+  },
+  {
+   "cpu": 3,
+   "cur_khz": 614400,
+   "max_khz": 2803200
+  },
+  {
+   "cpu": 4,
+   "cur_khz": 614400,
+   "max_khz": 2803200
+  },
+  {
+   "cpu": 5,
+   "cur_khz": 614400,
+   "max_khz": 2803200
+  },
+  {
+   "cpu": 6,
+   "cur_khz": 614400,
+   "max_khz": 2803200
+  },
+  {
+   "cpu": 7,
+   "cur_khz": 2227200,
+   "max_khz": 3187200
+  }
+ ],
+ "cpu_freq_before": [
+  {
+   "cpu": 0,
+   "cur_khz": 902400,
+   "max_khz": 2016000
+  },
+  {
+   "cpu": 1,
+   "cur_khz": 902400,
+   "max_khz": 2016000
+  },
+  {
+   "cpu": 2,
+   "cur_khz": 902400,
+   "max_khz": 2016000
+  },
+  {
+   "cpu": 3,
+   "cur_khz": 614400,
+   "max_khz": 2803200
+  },
+  {
+   "cpu": 4,
+   "cur_khz": 614400,
+   "max_khz": 2803200
+  },
+  {
+   "cpu": 5,
+   "cur_khz": 614400,
+   "max_khz": 2803200
+  },
+  {
+   "cpu": 6,
+   "cur_khz": 614400,
+   "max_khz": 2803200
+  },
+  {
+   "cpu": 7,
+   "cur_khz": 998400,
+   "max_khz": 3187200
+  }
+ ],
+ "device": {
+  "android_release": "16",
+  "api_level": "36",
+  "build_fingerprint": "OnePlus/CPH2551EEA/OP5973L1:16/BP2A.250605.015/T.R4T3.31ff4af-c33982-ca5214:user/release-keys",
+  "cpu_features": "aarch64: neon dotprod i8mm fp16 bf16",
+  "cpu_parts": "0xd46 0xd46 0xd46 0xd4d 0xd4d 0xd47 0xd47 0xd4e ",
+  "kernel": "5.15.197-android13-8-o-01214-gbee5b6ef6244",
+  "model": "CPH2551",
+  "online_cpus": "0-7",
+  "soc": "SM8550",
+  "thermal_status": "Thermal Status: 0"
+ },
+ "kernels": {
+  "avgpool2d.float_opt": 3,
+  "bconv2d.neon_opt": 16,
+  "conv2d.float_opt": 4,
+  "dense.float_opt": 1,
+  "fused_elementwise.float_opt": 3,
+  "global_avg_pool.float_opt": 1,
+  "maxpool2d.float_opt": 1
+ },
+ "label": "",
+ "latency": {
+  "load_ms": 30.109531,
+  "max_ms": 11.05573,
+  "mean_ms": 10.9523881,
+  "median_ms": 10.9527605,
+  "min_ms": 10.883177,
+  "n": 100,
+  "p90_ms": 10.9979847,
+  "p95_ms": 11.0093915,
+  "samples_ms": [
+   10.972552,
+   10.912396,
+   10.954635,
+   10.979375,
+   10.92573,
+   10.925156,
+   10.994271,
+   10.969635,
+   10.94698,
+   10.953125,
+   10.953542,
+   10.953281,
+   10.980677,
+   10.918698,
+   11.003177,
+   10.953282,
+   10.915625,
+   10.940156,
+   10.985729,
+   10.976562,
+   10.919584,
+   10.987291,
+   11.008855,
+   10.94401,
+   10.889375,
+   11.019584,
+   10.950573,
+   11.026562,
+   10.893178,
+   10.918646,
+   10.978177,
+   10.903385,
+   10.922084,
+   11.025573,
+   10.94151,
+   10.952396,
+   10.938282,
+   10.936041,
+   10.974635,
+   10.959323,
+   10.971042,
+   11,
+   10.983646,
+   10.915573,
+   10.997917,
+   10.93901,
+   10.963386,
+   10.888021,
+   10.925833,
+   10.9575,
+   10.968594,
+   10.889011,
+   10.961198,
+   10.972187,
+   10.971823,
+   10.927968,
+   10.929584,
+   10.945573,
+   10.884271,
+   10.931719,
+   10.972448,
+   10.962864,
+   10.903073,
+   10.983437,
+   10.921563,
+   10.950312,
+   10.907292,
+   11.0375,
+   11.05573,
+   10.938802,
+   10.997448,
+   10.955156,
+   10.942292,
+   10.957552,
+   10.943594,
+   10.998594,
+   10.997396,
+   10.920573,
+   10.904063,
+   10.958854,
+   10.943281,
+   10.883177,
+   10.979896,
+   10.915677,
+   10.974427,
+   10.915625,
+   10.936563,
+   10.971823,
+   10.917552,
+   10.966198,
+   11.000781,
+   10.937292,
+   10.960729,
+   10.936146,
+   10.932865,
+   10.980052,
+   10.946146,
+   10.892188,
+   10.985677,
+   10.926667
+  ],
+  "session_prepare_ms": 6.94276,
+  "stddev_ms": 0.0358621905,
+  "throughput_per_s": 91.3011838,
+  "timed_wall_ms": 1095.24667
+ },
+ "memory": {
+  "activation_bytes": 5021600,
+  "model_mapped": true,
+  "prepacked_bytes": 4320672,
+  "released_constant_bytes": 4067328,
+  "rss_after_load_kb": 9120,
+  "rss_after_run_kb": 16688,
+  "rss_after_session_kb": 16324,
+  "rss_start_kb": 3900,
+  "vm_hwm_kb": 20260
+ },
+ "model": {
+  "constant_bytes": 4225952,
+  "data_sha256": "ecce5fe851958c0699860361af3f4277223eda1d2d07e4d44503b308acd74abc",
+  "file_bytes": 4266496,
+  "hash_verified": true,
+  "inputs": [
+   {
+    "dtype": "f32",
+    "name": "input",
+    "shape": [
+     1,
+     224,
+     224,
+     3
+    ]
+   }
+  ],
+  "manifest": {
+   "conversion": {
+    "adapter": "bitino.adapters.torch_abbnn",
+    "binarize_note": "deployable: 0 -> +1 at binarization; differs from torch.sign only for exact zeros",
+    "date_utc": "2026-10-29T15:06:28.869180+00:00",
+    "input_binarize": "ge",
+    "passes": {
+     "fold_affine_into_conv": 0,
+     "fold_relu_into_producer": 0,
+     "prune_unused_constants": 0
+    },
+    "python": "3.12.7",
+    "tool": "tools/convert_abbnn.py",
+    "torch": "2.6.0+cu124"
+   },
+   "input": {
+    "dtype": "f32",
+    "layout": "NHWC",
+    "name": "input",
+    "preprocessing": "torchvision 0.21.0+cu124 / PIL 12.2.0: PIL.Image.open(f).convert('RGB') -> transforms.Resize(256) [InterpolationMode.BILINEAR, antialias=True, short side 256] -> transforms.CenterCrop(224) -> transforms.ToTensor() -> transforms.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225)); CHW -> HWC (AB-BNN Inference/ImageNet.ipynb transform_test)",
+    "shape": [
+     1,
+     224,
+     224,
+     3
+    ]
+   },
+   "layer_precision": [
+    {
+     "activations": "fp32",
+     "layer": "conv1",
+     "op": "Conv2D",
+     "source": "ScaledStdConv2d",
+     "weights": "fp32 (weight standardization + gain folded)"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer1.0.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer1.0.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer1.1.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer1.1.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer1.2.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer1.2.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer1.3.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer1.3.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer2.0.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 2,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32 (W1A-fp)",
+     "layer": "layer2.0.downsample.1",
+     "op": "Conv2D",
+     "source": "HardBinaryScaledStdConv2d (1x1, after AvgPool2d)",
+     "weights": "binary (+-gain*mean|W_std| per channel, stored as fp32)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer2.0.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer2.1.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer2.1.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer2.2.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer2.2.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer2.3.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer2.3.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer3.0.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 2,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32 (W1A-fp)",
+     "layer": "layer3.0.downsample.1",
+     "op": "Conv2D",
+     "source": "HardBinaryScaledStdConv2d (1x1, after AvgPool2d)",
+     "weights": "binary (+-gain*mean|W_std| per channel, stored as fp32)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer3.0.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer3.1.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer3.1.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer3.2.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer3.2.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer3.3.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer3.3.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer4.0.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 2,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32 (W1A-fp)",
+     "layer": "layer4.0.downsample.1",
+     "op": "Conv2D",
+     "source": "HardBinaryScaledStdConv2d (1x1, after AvgPool2d)",
+     "weights": "binary (+-gain*mean|W_std| per channel, stored as fp32)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer4.0.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer4.1.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer4.1.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer4.2.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer4.2.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer4.3.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer4.3.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "fp32",
+     "layer": "fc",
+     "op": "Dense",
+     "source": "Linear",
+     "weights": "fp32"
+    }
+   ],
+   "model_id": "ab-bnn-imagenet-reactnet18",
+   "op_versions": {
+    "format": 1
+   },
+   "outputs": [
+    "logits"
+   ],
+   "schema": "bitino.manifest.v1",
+   "source": {
+    "checkpoint_file": "imagenet_reactnet18_step2.h5",
+    "checkpoint_sha256": "807030d146adbd691cb78a7e04e0046e8be4ca223e413b4a1ac41912f5a20db9",
+    "class": "Network.ReActNet_18_Qaw.ResNet18",
+    "framework": "pytorch",
+    "repo": "https://github.com/Ruichen0424/AB-BNN",
+    "repo_commit": "3485ea743fd5809d3c6b5129fdf97959bf0ac3ec",
+    "source_sha256": {
+     "Network/BNN.py": "35bd3c0593d70b99b06faaf21ffe9358c60c7e477e7a922f4b71cc6ce5e0940c",
+     "Network/ReActNet_18_Qaw.py": "7ad60ff002c9b6d1f0e8c92bc4f939e6f269a01e91f3afc581f9bf0303f1427e"
+    }
+   },
+   "variant": "fused, input_binarize=ge",
+   "weight_diagnostics": [
+    {
+     "layer": "layer1.0.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer1.1.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer1.2.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer1.3.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer2.0.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer2.0.downsample.1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer2.1.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer2.2.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer2.3.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer3.0.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer3.0.downsample.1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer3.1.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer3.2.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer3.3.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer4.0.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer4.0.downsample.1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer4.1.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer4.2.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer4.3.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    }
+   ]
+  },
+  "path": "model.bitino"
+ },
+ "profile": {
+  "nodes": [
+   {
+    "elems": 802816,
+    "kernel": "conv2d.float_opt",
+    "ms": 3.98016982,
+    "node": "conv1",
+    "op": "Conv2D"
+   },
+   {
+    "elems": 200704,
+    "kernel": "maxpool2d.float_opt",
+    "ms": 0.16802031,
+    "node": "maxpool",
+    "op": "MaxPool2D"
+   },
+   {
+    "elems": 200704,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.50370054,
+    "node": "layer1.0.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 200704,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.49838283,
+    "node": "layer1.1.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 200704,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.50050989,
+    "node": "layer1.2.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 200704,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.50088433,
+    "node": "layer1.3.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 100352,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.23204482,
+    "node": "layer2.0.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 50176,
+    "kernel": "avgpool2d.float_opt",
+    "ms": 0.02986512,
+    "node": "layer2.0.downsample.0",
+    "op": "AvgPool2D"
+   },
+   {
+    "elems": 100352,
+    "kernel": "conv2d.float_opt",
+    "ms": 0.21627713,
+    "node": "layer2.0.downsample.1",
+    "op": "Conv2D"
+   },
+   {
+    "elems": 100352,
+    "kernel": "fused_elementwise.float_opt",
+    "ms": 0.03883588,
+    "node": "layer2.0.move2/fused4",
+    "op": "FusedElementwise"
+   },
+   {
+    "elems": 100352,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.4079093,
+    "node": "layer2.1.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 100352,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.40422335,
+    "node": "layer2.2.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 100352,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.40623651,
+    "node": "layer2.3.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 50176,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.19102345,
+    "node": "layer3.0.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 25088,
+    "kernel": "avgpool2d.float_opt",
+    "ms": 0.01282707,
+    "node": "layer3.0.downsample.0",
+    "op": "AvgPool2D"
+   },
+   {
+    "elems": 50176,
+    "kernel": "conv2d.float_opt",
+    "ms": 0.2075714,
+    "node": "layer3.0.downsample.1",
+    "op": "Conv2D"
+   },
+   {
+    "elems": 50176,
+    "kernel": "fused_elementwise.float_opt",
+    "ms": 0.0189495,
+    "node": "layer3.0.move2/fused4",
+    "op": "FusedElementwise"
+   },
+   {
+    "elems": 50176,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.36432511,
+    "node": "layer3.1.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 50176,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.36439062,
+    "node": "layer3.2.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 50176,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.36259225,
+    "node": "layer3.3.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 25088,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.17979741,
+    "node": "layer4.0.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 12544,
+    "kernel": "avgpool2d.float_opt",
+    "ms": 0.00623333999,
+    "node": "layer4.0.downsample.0",
+    "op": "AvgPool2D"
+   },
+   {
+    "elems": 25088,
+    "kernel": "conv2d.float_opt",
+    "ms": 0.21482237,
+    "node": "layer4.0.downsample.1",
+    "op": "Conv2D"
+   },
+   {
+    "elems": 25088,
+    "kernel": "fused_elementwise.float_opt",
+    "ms": 0.01073186,
+    "node": "layer4.0.move2/fused4",
+    "op": "FusedElementwise"
+   },
+   {
+    "elems": 25088,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.3513718,
+    "node": "layer4.1.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 25088,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.35067398,
+    "node": "layer4.2.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 25088,
+    "kernel": "bconv2d.neon_opt",
+    "ms": 0.34899898,
+    "node": "layer4.3.conv1+epilogue4",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 512,
+    "kernel": "global_avg_pool.float_opt",
+    "ms": 0.0029193,
+    "node": "avgpool",
+    "op": "GlobalAvgPool"
+   },
+   {
+    "elems": 1000,
+    "kernel": "dense.float_opt",
+    "ms": 0.07496876,
+    "node": "fc",
+    "op": "Dense"
+   }
+  ],
+  "per_op_ms": {
+   "AvgPool2D": 0.04892553,
+   "BConv2D": 5.96706517,
+   "Conv2D": 4.61884072,
+   "Dense": 0.07496876,
+   "FusedElementwise": 0.06851724,
+   "GlobalAvgPool": 0.0029193,
+   "MaxPool2D": 0.16802031
+  }
+ },
+ "schema": "bitino.benchmark.v1",
+ "thermal_after_c": {
+  "cpu-0-0#47": 36.8,
+  "cpu-0-1#48": 36.8,
+  "cpu-0-2#49": 37.2,
+  "cpu-1-0#35": 39.8,
+  "cpu-1-1#36": 39.4,
+  "cpu-1-10#45": 40.2,
+  "cpu-1-2#37": 37.4,
+  "cpu-1-3#38": 37.1,
+  "cpu-1-4#39": 37.1,
+  "cpu-1-5#40": 37.4,
+  "cpu-1-6#41": 37.1,
+  "cpu-1-7#42": 36.7,
+  "cpu-1-8#43": 39.4,
+  "cpu-1-9#44": 39.8,
+  "cpuss-0#31": 39,
+  "cpuss-1#32": 38.2,
+  "cpuss-2#33": 37.8,
+  "cpuss-3#34": 38.6,
+  "socd#82": 0
+ },
+ "thermal_before_c": {
+  "cpu-0-0#47": 36.4,
+  "cpu-0-1#48": 35.6,
+  "cpu-0-2#49": 35.6,
+  "cpu-1-0#35": 37.4,
+  "cpu-1-1#36": 37.4,
+  "cpu-1-10#45": 38.2,
+  "cpu-1-2#37": 36.3,
+  "cpu-1-3#38": 36.7,
+  "cpu-1-4#39": 36.7,
+  "cpu-1-5#40": 37.1,
+  "cpu-1-6#41": 35.9,
+  "cpu-1-7#42": 35.9,
+  "cpu-1-8#43": 37.4,
+  "cpu-1-9#44": 37.8,
+  "cpuss-0#31": 37.1,
+  "cpuss-1#32": 37.1,
+  "cpuss-2#33": 37.1,
+  "cpuss-3#34": 37.4,
+  "socd#82": 0
+ },
+ "timestamp_utc": "2026-11-30T13:52:39Z"
+}

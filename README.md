@@ -234,10 +234,11 @@ thread, Bitino's layers are faster than TABv2's own kernels on every shape:
 | OnePlus Open (Cortex-X3) | **3.4× faster** (5.4 vs 18.0 ms; 2.8–4.0× per shape) |
 | OnePlus Open (Cortex-A715) | **2.3× faster** (13.0 vs 29.9 ms; 2.0–2.7×) |
 | OnePlus Open (Cortex-A510) | **3.7× faster** (26.7 vs 99.6 ms; 2.9–4.9×) |
+| moto e13 (Cortex-A75) | **2.4× faster** (24.6 vs 60.3 ms; 2.0–3.1×) |
 | Intel i9-14900K (AVX2) | **3.3× faster** (6.6 vs 21.4 ms; 1.6–4.9×) |
 
-On every core, Bitino runs the whole network in less time than TABv2 needs for the binary layers alone. Method and
-data: [docs/comparison-tabv2.md](docs/comparison-tabv2.md).
+On every core but the A75, Bitino runs the whole network in less time than TABv2 needs for the binary layers alone
+(on the A75, about the same time). Method and data: [docs/comparison-tabv2.md](docs/comparison-tabv2.md).
 
 <!-- generated:community -->
 **Your phone.** No community submissions yet. One command measures any Android phone (no root): [docs/benchmark-your-phone.md](docs/benchmark-your-phone.md).

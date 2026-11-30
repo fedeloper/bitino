@@ -3,8 +3,12 @@
 
 Used by scripts/h2h_tabv2.sh; method and caveats: docs/comparison-tabv2.md.
 
-  h2h_tabv2.py patch SRC        set TABv2's layer and test shape tables to ReActNet-18's seven binary conv shapes and
-                                make its batch size a compile-time -DBATCH (default 8 = upstream); 20 timed runs
+  h2h_tabv2.py patch SRC [--small-arrays]
+                                set TABv2's layer and test shape tables to ReActNet-18's seven binary conv shapes and
+                                make its batch size a compile-time -DBATCH (default 8 = upstream); 20 timed runs.
+                                --small-arrays: also shrink the harness's preallocated random input / weight arrays
+                                (sized for TABv2's own largest shapes, ~1.4 GB) to what the seven shapes need at batch 8
+                                (25.7 + 67 MB), for phones with 2 GB of RAM; kernels and timed code are unchanged
   h2h_tabv2.py report [DIR]     aggregate DIR (default reports/h2h_tabv2) into DIR/summary.json and DIR/summary.md
 
 Raw layout read by `report`: DIR/<date>/<target>/plan.json and DIR/<date>/<target>/raw/ with
@@ -46,7 +50,7 @@ def header(kind: str) -> str:
             f"static int (*shapes_{kind}[SHAPECOUNT_{up}])[PARAMCOUNT] = {{{names}}};\n")
 
 
-def patch(src: str) -> None:
+def patch(src: str, small_arrays: bool = False) -> None:
     for kind, f in (("layers", "shapes_layers.h"), ("test", "shapes_test.h")):
         with open(os.path.join(src, "include", "timing", f), "w") as fh:
             fh.write(header(kind))
@@ -55,12 +59,15 @@ def patch(src: str) -> None:
     edits = [("static int BATCH_SIZE = 8;",
               "#ifndef BATCH\n#define BATCH 8\n#endif\nstatic int BATCH_SIZE = BATCH;  /* Bitino comparison: -DBATCH */"),
              ("static int MEASUREMENT_RUNS = 10;", "static int MEASUREMENT_RUNS = 20;")]
+    if small_arrays:   # largest input: batch 8 x 64 x 56 x 56 (allocated 8 x 256 x 56 x 56); largest kernel 512 x 512 x 9
+        edits += [("static long long MAX_INPUT_SIZE = 128ll*4096*14*14;", "static long long MAX_INPUT_SIZE = 8ll*256*56*56;"),
+                  ("static long long MAX_KERNEL_SIZE = 16384ll*16384ll;", "static long long MAX_KERNEL_SIZE = 4096ll*4096ll;")]
     for old, new in edits:
         if old not in s:
             sys.exit(f"patch: '{old}' not found in {p} (wrong TABv2 commit?)")
         s = s.replace(old, new, 1)
     open(p, "w").write(s)
-    print(f"patched {src}: 7 ReActNet-18 shapes, -DBATCH, 20 timed runs")
+    print(f"patched {src}: 7 ReActNet-18 shapes, -DBATCH, 20 timed runs" + (", small arrays" if small_arrays else ""))
 
 
 def shape_of(node: str) -> int:
@@ -167,14 +174,15 @@ def report(root: str) -> None:
             rows.append({"shape": name, "params_c_h_w_k_kh_kw_p_s": list(s), "count": cnt,
                          "tabv2_b1_ms": round(t1[i], 4), "tabv2_b8_ms_per_image": round(t8[i], 4) if t8 else None,
                          "bitino_unfused_ms": round(unf[i], 4), "bitino_deployed_ms": round(dep[i], 4) if dep else None,
-                         "ratio_tabv2_over_bitino_unfused": round(t1[i] / unf[i], 2)})
+                         "ratio_tabv2_over_bitino_unfused": round(t1[i] / unf[i], 3)})
         targets.append({
             "dir": os.path.relpath(d, root), "label": meta["label"], "isa": meta["isa"],
             "rounds": {"tabv2_b1": n1, "tabv2_b8": n8, "bitino": nd, "bitino_nofuse": nu},
             "layers": rows,
             "all_16_binary_convs_ms": {"tabv2_b1": round(tot(t1), 3), "tabv2_b8_per_image": round(tot(t8), 3) if t8 else None,
                                        "bitino_unfused": round(tot(unf), 3), "bitino_deployed": round(tot(dep), 3) if dep else None},
-            "ratio_all_16": round(tot(t1) / tot(unf), 2),
+            "ratio_all_16": round(tot(t1) / tot(unf), 3),
+            "ratio_all_16_deployed": round(tot(t1) / tot(dep), 3) if dep else None,
             "bitino_whole_network_ms": round(whole, 3) if whole else None,
             "tabv2_correctness_test": meta.get("tabv2_correctness_test"),
             "placement_and_state": placement_and_state(raw),
@@ -208,7 +216,7 @@ def report(root: str) -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) >= 3 and sys.argv[1] == "patch":
-        patch(sys.argv[2])
+        patch(sys.argv[2], "--small-arrays" in sys.argv[3:])
     elif len(sys.argv) >= 2 and sys.argv[1] == "report":
         report(sys.argv[2] if len(sys.argv) > 2 else "reports/h2h_tabv2")
     else:

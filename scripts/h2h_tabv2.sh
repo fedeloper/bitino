@@ -8,7 +8,8 @@
 # env:
 #   TABV2_WORK  work dir (default: .cache/tabv2-h2h): git clone in upstream/, patched copy in src/, binaries in bin/
 #   HOST_CPU    host core for `host` (default 4)
-#   PHONES      space-separated serial:tag:cpu for `device` (default: OnePlus Open cpu7, cpu4, cpu0)
+#   PHONES      space-separated serial:tag:cpu[:small] for `device` (default: OnePlus Open cpu7, cpu4, cpu0);
+#               :small runs TABv2 built with `patch --small-arrays` (phones with 2 GB of RAM, e.g. moto e13)
 #   ROUNDS      alternating rounds per configuration (default 3)
 #   OUT         results dir (default: reports/h2h_tabv2/<date>)
 # TABv2 is used as published (commit pinned below): its kernels, data preparation and timing harness
@@ -36,8 +37,9 @@ src() {
   if [[ ! -d "$WORK/upstream/.git" ]]; then git clone -q "$TABV2_REPO" "$WORK/upstream"; fi
   git -C "$WORK/upstream" checkout -q "$TABV2_COMMIT"
   [[ "$(git -C "$WORK/upstream" rev-parse HEAD)" == "$TABV2_COMMIT" ]] || { echo "ERROR: wrong TABv2 commit" >&2; exit 1; }
-  rm -rf "$WORK/src"; cp -r "$WORK/upstream/FasterTNN" "$WORK/src"
+  rm -rf "$WORK/src" "$WORK/src-small"; cp -r "$WORK/upstream/FasterTNN" "$WORK/src"; cp -r "$WORK/upstream/FasterTNN" "$WORK/src-small"
   python3 tools/h2h_tabv2.py patch "$WORK/src"
+  python3 tools/h2h_tabv2.py patch "$WORK/src-small" --small-arrays   # for 2 GB phones (PHONES entry ...:small)
 }
 
 build() {
@@ -56,6 +58,8 @@ build() {
     for b in 1 8; do
       (cd "$WORK/src" && "$CC" -O3 -DARM_NEON -DBATCH=$b -march=armv8.2-a+dotprod -Iinclude -Wno-unused-function \
          -Wno-implicit-int -flax-vector-conversions $COMMON $srcs_arm -lm -o "$WORK/bin/tabv2_arm64_b$b")
+      (cd "$WORK/src-small" && "$CC" -O3 -DARM_NEON -DBATCH=$b -march=armv8.2-a+dotprod -Iinclude -Wno-unused-function \
+         -Wno-implicit-int -flax-vector-conversions $COMMON $srcs_arm -lm -o "$WORK/bin/tabv2_arm64_small_b$b")
     done
     "$CC" -O2 -Wall -Wextra -o "$WORK/bin/h2h_run_arm64" tools/h2h_run.c
   fi
@@ -118,11 +122,14 @@ run bitino_nofuse ./bitino_bench --model model.bitino --threads 1 --affinity "$c
 st end; rm -f "$o/h.txt" "$o/stdout.txt"
 EOS
   for spec in $PHONES; do
-    IFS=: read -r serial tag cpu <<< "$spec"
+    local small=""; IFS=: read -r serial tag cpu small <<< "$spec"
     local D="$OUT/$tag-cpu$cpu"; mkdir -p "$D/raw"
-    local L="/tmp/bitino-device-$serial.lock" A="$ADB -s $serial"
+    local L="/tmp/bitino-device-$serial.lock" A="$ADB -s $serial" V="tabv2_arm64" arrays="as upstream"
+    if [[ "$small" == small ]]; then V="tabv2_arm64_small"; arrays="small (patch --small-arrays)"; D="$OUT/$tag-cpu$cpu-small"; mkdir -p "$D/raw"; fi
     flock "$L" $A shell mkdir -p $T/out/measurements
-    flock "$L" $A push -q "$WORK/bin/tabv2_arm64_b1" "$WORK/bin/tabv2_arm64_b8" "$WORK/bin/h2h_run_arm64" "$WORK/round.sh" "$P" $T/
+    flock "$L" $A push -q "$WORK/bin/h2h_run_arm64" "$WORK/round.sh" "$P" $T/
+    flock "$L" $A push -q "$WORK/bin/${V}_b1" $T/tabv2_arm64_b1
+    flock "$L" $A push -q "$WORK/bin/${V}_b8" $T/tabv2_arm64_b8
     flock "$L" $A push -q "$MODEL" $T/model.bitino
     flock "$L" $A shell chmod +x $T/tabv2_arm64_b1 $T/tabv2_arm64_b8 $T/h2h_run_arm64 $T/round.sh $T/bitino_bench
     if flock "$L" $A shell "cd $T && ./h2h_run_arm64 --cpus $cpu -- ./tabv2_arm64_b1 final bnn test && ./h2h_run_arm64 --cpus $cpu -- ./tabv2_arm64_b8 final bnn test" \
@@ -137,7 +144,7 @@ EOS
       rm -rf "$tmp"; echo "$tag cpu$cpu round $r: $(tr '\n' ' ' < "$D/raw/state_r$r.txt")"
     done
     TABV2_COMMIT=$TABV2_COMMIT plan "$D/plan.json" "$tag ($serial) cpu$cpu" arm64-neon "$MODEL" \
-      "{\"bitino_bench_sha256\": \"$(sha256sum "$P" | cut -d' ' -f1)\", \"tabv2_binaries_sha256\": {\"b1\": \"$(sha256sum "$WORK/bin/tabv2_arm64_b1" | cut -d' ' -f1)\", \"b8\": \"$(sha256sum "$WORK/bin/tabv2_arm64_b8" | cut -d' ' -f1)\"}, \"tabv2_flags\": \"NDK r27 clang -O3 -DARM_NEON -march=armv8.2-a+dotprod -flax-vector-conversions -Wno-implicit-int\", \"tabv2_correctness_test\": \"$ok\"}"
+      "{\"bitino_bench_sha256\": \"$(sha256sum "$P" | cut -d' ' -f1)\", \"tabv2_arrays\": \"$arrays\", \"tabv2_binaries_sha256\": {\"b1\": \"$(sha256sum "$WORK/bin/${V}_b1" | cut -d' ' -f1)\", \"b8\": \"$(sha256sum "$WORK/bin/${V}_b8" | cut -d' ' -f1)\"}, \"tabv2_flags\": \"NDK r27 clang -O3 -DARM_NEON -march=armv8.2-a+dotprod -flax-vector-conversions -Wno-implicit-int\", \"tabv2_correctness_test\": \"$ok\"}"
   done
 }
 
