@@ -155,7 +155,503 @@
    },
    "ratio_all_16": 3.26,
    "bitino_whole_network_ms": 10.418,
-   "tabv2_correctness_test": "passed (TABv2 `final bnn test`, batch 1 and 8, all 7 shapes: its kernel vs its reference direct convolution)"
+   "tabv2_correctness_test": "passed (TABv2 `final bnn test`, batch 1 and 8, all 7 shapes: its kernel vs its reference direct convolution)",
+   "placement_and_state": null
+  },
+  {
+   "dir": "2026-11-30/oneplus-open-cpu0",
+   "label": "oneplus-open (e3698ea7) cpu0",
+   "isa": "arm64-neon",
+   "rounds": {
+    "tabv2_b1": 5,
+    "tabv2_b8": 5,
+    "bitino": 5,
+    "bitino_nofuse": 5
+   },
+   "layers": [
+    {
+     "shape": "64→64 @56×56",
+     "params_c_h_w_k_kh_kw_p_s": [
+      64,
+      56,
+      56,
+      64,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 4,
+     "tabv2_b1_ms": 9.651,
+     "tabv2_b8_ms_per_image": 10.6877,
+     "bitino_unfused_ms": 2.0811,
+     "bitino_deployed_ms": 2.3691,
+     "ratio_tabv2_over_bitino_unfused": 4.64
+    },
+    {
+     "shape": "64→128 @56×56, stride 2",
+     "params_c_h_w_k_kh_kw_p_s": [
+      64,
+      56,
+      56,
+      128,
+      3,
+      3,
+      1,
+      2
+     ],
+     "count": 1,
+     "tabv2_b1_ms": 5.194,
+     "tabv2_b8_ms_per_image": 5.3594,
+     "bitino_unfused_ms": 1.0625,
+     "bitino_deployed_ms": 1.1532,
+     "ratio_tabv2_over_bitino_unfused": 4.89
+    },
+    {
+     "shape": "128→128 @28×28",
+     "params_c_h_w_k_kh_kw_p_s": [
+      128,
+      28,
+      28,
+      128,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 3,
+     "tabv2_b1_ms": 6.373,
+     "tabv2_b8_ms_per_image": 6.4236,
+     "bitino_unfused_ms": 1.8289,
+     "bitino_deployed_ms": 1.9496,
+     "ratio_tabv2_over_bitino_unfused": 3.48
+    },
+    {
+     "shape": "128→256 @28×28, stride 2",
+     "params_c_h_w_k_kh_kw_p_s": [
+      128,
+      28,
+      28,
+      256,
+      3,
+      3,
+      1,
+      2
+     ],
+     "count": 1,
+     "tabv2_b1_ms": 3.286,
+     "tabv2_b8_ms_per_image": 3.2951,
+     "bitino_unfused_ms": 0.9278,
+     "bitino_deployed_ms": 0.97,
+     "ratio_tabv2_over_bitino_unfused": 3.54
+    },
+    {
+     "shape": "256→256 @14×14",
+     "params_c_h_w_k_kh_kw_p_s": [
+      256,
+      14,
+      14,
+      256,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 3,
+     "tabv2_b1_ms": 5.486,
+     "tabv2_b8_ms_per_image": 5.5471,
+     "bitino_unfused_ms": 1.7041,
+     "bitino_deployed_ms": 1.7493,
+     "ratio_tabv2_over_bitino_unfused": 3.22
+    },
+    {
+     "shape": "256→512 @14×14, stride 2",
+     "params_c_h_w_k_kh_kw_p_s": [
+      256,
+      14,
+      14,
+      512,
+      3,
+      3,
+      1,
+      2
+     ],
+     "count": 1,
+     "tabv2_b1_ms": 2.675,
+     "tabv2_b8_ms_per_image": 2.6826,
+     "bitino_unfused_ms": 0.8726,
+     "bitino_deployed_ms": 0.8894,
+     "ratio_tabv2_over_bitino_unfused": 3.07
+    },
+    {
+     "shape": "512→512 @7×7",
+     "params_c_h_w_k_kh_kw_p_s": [
+      512,
+      7,
+      7,
+      512,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 3,
+     "tabv2_b1_ms": 4.739,
+     "tabv2_b8_ms_per_image": 4.7358,
+     "bitino_unfused_ms": 1.6525,
+     "bitino_deployed_ms": 1.6972,
+     "ratio_tabv2_over_bitino_unfused": 2.87
+    }
+   ],
+   "all_16_binary_convs_ms": {
+    "tabv2_b1": 99.553,
+    "tabv2_b8_per_image": 104.208,
+    "bitino_unfused": 26.744,
+    "bitino_deployed": 28.677
+   },
+   "ratio_all_16": 3.72,
+   "bitino_whole_network_ms": 54.598,
+   "tabv2_correctness_test": "passed (TABv2 `final bnn test` on the phone, batch 1 and 8, all 7 shapes)",
+   "placement_and_state": {
+    "runs": 20,
+    "runs_all_samples_on_requested_cpu": 20,
+    "core_ceiling_mhz": [
+     2016
+    ],
+    "thermal_status": [
+     0
+    ]
+   }
+  },
+  {
+   "dir": "2026-11-30/oneplus-open-cpu4",
+   "label": "oneplus-open (e3698ea7) cpu4",
+   "isa": "arm64-neon",
+   "rounds": {
+    "tabv2_b1": 5,
+    "tabv2_b8": 5,
+    "bitino": 5,
+    "bitino_nofuse": 5
+   },
+   "layers": [
+    {
+     "shape": "64→64 @56×56",
+     "params_c_h_w_k_kh_kw_p_s": [
+      64,
+      56,
+      56,
+      64,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 4,
+     "tabv2_b1_ms": 2.728,
+     "tabv2_b8_ms_per_image": 2.8021,
+     "bitino_unfused_ms": 1.001,
+     "bitino_deployed_ms": 1.1184,
+     "ratio_tabv2_over_bitino_unfused": 2.73
+    },
+    {
+     "shape": "64→128 @56×56, stride 2",
+     "params_c_h_w_k_kh_kw_p_s": [
+      64,
+      56,
+      56,
+      128,
+      3,
+      3,
+      1,
+      2
+     ],
+     "count": 1,
+     "tabv2_b1_ms": 1.403,
+     "tabv2_b8_ms_per_image": 1.4058,
+     "bitino_unfused_ms": 0.5148,
+     "bitino_deployed_ms": 0.5298,
+     "ratio_tabv2_over_bitino_unfused": 2.73
+    },
+    {
+     "shape": "128→128 @28×28",
+     "params_c_h_w_k_kh_kw_p_s": [
+      128,
+      28,
+      28,
+      128,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 3,
+     "tabv2_b1_ms": 1.93,
+     "tabv2_b8_ms_per_image": 1.911,
+     "bitino_unfused_ms": 0.8826,
+     "bitino_deployed_ms": 0.9356,
+     "ratio_tabv2_over_bitino_unfused": 2.19
+    },
+    {
+     "shape": "128→256 @28×28, stride 2",
+     "params_c_h_w_k_kh_kw_p_s": [
+      128,
+      28,
+      28,
+      256,
+      3,
+      3,
+      1,
+      2
+     ],
+     "count": 1,
+     "tabv2_b1_ms": 0.974,
+     "tabv2_b8_ms_per_image": 0.9673,
+     "bitino_unfused_ms": 0.445,
+     "bitino_deployed_ms": 0.4518,
+     "ratio_tabv2_over_bitino_unfused": 2.19
+    },
+    {
+     "shape": "256→256 @14×14",
+     "params_c_h_w_k_kh_kw_p_s": [
+      256,
+      14,
+      14,
+      256,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 3,
+     "tabv2_b1_ms": 1.726,
+     "tabv2_b8_ms_per_image": 1.7314,
+     "bitino_unfused_ms": 0.8339,
+     "bitino_deployed_ms": 0.8581,
+     "ratio_tabv2_over_bitino_unfused": 2.07
+    },
+    {
+     "shape": "256→512 @14×14, stride 2",
+     "params_c_h_w_k_kh_kw_p_s": [
+      256,
+      14,
+      14,
+      512,
+      3,
+      3,
+      1,
+      2
+     ],
+     "count": 1,
+     "tabv2_b1_ms": 0.865,
+     "tabv2_b8_ms_per_image": 0.8896,
+     "bitino_unfused_ms": 0.4207,
+     "bitino_deployed_ms": 0.4223,
+     "ratio_tabv2_over_bitino_unfused": 2.06
+    },
+    {
+     "shape": "512→512 @7×7",
+     "params_c_h_w_k_kh_kw_p_s": [
+      512,
+      7,
+      7,
+      512,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 3,
+     "tabv2_b1_ms": 1.602,
+     "tabv2_b8_ms_per_image": 1.5958,
+     "bitino_unfused_ms": 0.809,
+     "bitino_deployed_ms": 0.8235,
+     "ratio_tabv2_over_bitino_unfused": 1.98
+    }
+   ],
+   "all_16_binary_convs_ms": {
+    "tabv2_b1": 29.928,
+    "tabv2_b8_per_image": 30.186,
+    "bitino_unfused": 12.961,
+    "bitino_deployed": 13.729
+   },
+   "ratio_all_16": 2.31,
+   "bitino_whole_network_ms": 24.978,
+   "tabv2_correctness_test": "passed (TABv2 `final bnn test` on the phone, batch 1 and 8, all 7 shapes)",
+   "placement_and_state": {
+    "runs": 20,
+    "runs_all_samples_on_requested_cpu": 20,
+    "core_ceiling_mhz": [
+     1785
+    ],
+    "thermal_status": [
+     0
+    ]
+   }
+  },
+  {
+   "dir": "2026-11-30/oneplus-open-cpu7",
+   "label": "oneplus-open (e3698ea7) cpu7",
+   "isa": "arm64-neon",
+   "rounds": {
+    "tabv2_b1": 5,
+    "tabv2_b8": 5,
+    "bitino": 4,
+    "bitino_nofuse": 5
+   },
+   "layers": [
+    {
+     "shape": "64→64 @56×56",
+     "params_c_h_w_k_kh_kw_p_s": [
+      64,
+      56,
+      56,
+      64,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 4,
+     "tabv2_b1_ms": 1.66,
+     "tabv2_b8_ms_per_image": 1.7305,
+     "bitino_unfused_ms": 0.4133,
+     "bitino_deployed_ms": 0.4918,
+     "ratio_tabv2_over_bitino_unfused": 4.02
+    },
+    {
+     "shape": "64→128 @56×56, stride 2",
+     "params_c_h_w_k_kh_kw_p_s": [
+      64,
+      56,
+      56,
+      128,
+      3,
+      3,
+      1,
+      2
+     ],
+     "count": 1,
+     "tabv2_b1_ms": 0.844,
+     "tabv2_b8_ms_per_image": 0.8679,
+     "bitino_unfused_ms": 0.2113,
+     "bitino_deployed_ms": 0.2283,
+     "ratio_tabv2_over_bitino_unfused": 3.99
+    },
+    {
+     "shape": "128→128 @28×28",
+     "params_c_h_w_k_kh_kw_p_s": [
+      128,
+      28,
+      28,
+      128,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 3,
+     "tabv2_b1_ms": 1.177,
+     "tabv2_b8_ms_per_image": 1.189,
+     "bitino_unfused_ms": 0.3639,
+     "bitino_deployed_ms": 0.4005,
+     "ratio_tabv2_over_bitino_unfused": 3.23
+    },
+    {
+     "shape": "128→256 @28×28, stride 2",
+     "params_c_h_w_k_kh_kw_p_s": [
+      128,
+      28,
+      28,
+      256,
+      3,
+      3,
+      1,
+      2
+     ],
+     "count": 1,
+     "tabv2_b1_ms": 0.59,
+     "tabv2_b8_ms_per_image": 0.6006,
+     "bitino_unfused_ms": 0.1843,
+     "bitino_deployed_ms": 0.1895,
+     "ratio_tabv2_over_bitino_unfused": 3.2
+    },
+    {
+     "shape": "256→256 @14×14",
+     "params_c_h_w_k_kh_kw_p_s": [
+      256,
+      14,
+      14,
+      256,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 3,
+     "tabv2_b1_ms": 1.029,
+     "tabv2_b8_ms_per_image": 1.0584,
+     "bitino_unfused_ms": 0.3414,
+     "bitino_deployed_ms": 0.3596,
+     "ratio_tabv2_over_bitino_unfused": 3.01
+    },
+    {
+     "shape": "256→512 @14×14, stride 2",
+     "params_c_h_w_k_kh_kw_p_s": [
+      256,
+      14,
+      14,
+      512,
+      3,
+      3,
+      1,
+      2
+     ],
+     "count": 1,
+     "tabv2_b1_ms": 0.513,
+     "tabv2_b8_ms_per_image": 0.553,
+     "bitino_unfused_ms": 0.1749,
+     "bitino_deployed_ms": 0.1756,
+     "ratio_tabv2_over_bitino_unfused": 2.93
+    },
+    {
+     "shape": "512→512 @7×7",
+     "params_c_h_w_k_kh_kw_p_s": [
+      512,
+      7,
+      7,
+      512,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 3,
+     "tabv2_b1_ms": 0.945,
+     "tabv2_b8_ms_per_image": 0.986,
+     "bitino_unfused_ms": 0.3395,
+     "bitino_deployed_ms": 0.3444,
+     "ratio_tabv2_over_bitino_unfused": 2.78
+    }
+   ],
+   "all_16_binary_convs_ms": {
+    "tabv2_b1": 18.04,
+    "tabv2_b8_per_image": 18.644,
+    "bitino_unfused": 5.358,
+    "bitino_deployed": 5.874
+   },
+   "ratio_all_16": 3.37,
+   "bitino_whole_network_ms": 10.774,
+   "tabv2_correctness_test": "passed (TABv2 `final bnn test` on the phone, batch 1 and 8, all 7 shapes)",
+   "placement_and_state": {
+    "runs": 20,
+    "runs_all_samples_on_requested_cpu": 19,
+    "core_ceiling_mhz": [
+     2227
+    ],
+    "thermal_status": [
+     0
+    ]
+   }
   }
  ]
 }

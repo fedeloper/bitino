@@ -74,9 +74,29 @@ def shape_of(node: str) -> int:
     return {2: (1, 2), 3: (3, 4), 4: (5, 6)}[L][0 if (b == 0 and c == 1) else 1]
 
 
+def rejected(raw: str) -> set:
+    """(run name, round) pairs whose launcher report shows a sample off the requested CPU: left out, as in the other
+    head-to-head comparisons (a run counts only if every placement sample is on the requested core)."""
+    bad = set()
+    for f in glob.glob(os.path.join(raw, "placement_r*.txt")):
+        k = int(re.search(r"_r(\d+)\.txt$", f).group(1))
+        for line in open(f):
+            name, j = line.split(" ", 1)[0], json.loads(line[line.index("{"):])
+            if not (j["exit"] == 0 and j["allowed_mismatch_samples"] == 0 and set(j["cpu_hist"]) == {j["cpus_requested"]}):
+                bad.add((name, k))
+    return bad
+
+
+def round_of(f: str) -> int:
+    return int(re.search(r"_r(\d+)\.(json|csv)$", f).group(1))
+
+
 def bitino(raw: str, tag: str):
     best, runs, whole = [float("inf")] * len(SHAPES), 0, float("inf")
+    bad = rejected(raw)
     for f in sorted(glob.glob(os.path.join(raw, f"{tag}_r*.json"))):
+        if (tag, round_of(f)) in bad:
+            continue
         d = json.load(open(f))
         per = {i: [] for i in range(len(SHAPES))}
         for n in d["profile"]["nodes"]:
@@ -93,12 +113,38 @@ def bitino(raw: str, tag: str):
 
 def tabv2(raw: str, batch: int):
     best, runs = [float("inf")] * len(SHAPES), 0
+    bad = rejected(raw)
     for f in sorted(glob.glob(os.path.join(raw, f"tab_b{batch}_r*.csv"))):
+        if (f"tab_b{batch}", round_of(f)) in bad:
+            continue
         rows = [[c.strip() for c in r] for r in csv.reader(open(f))][1:]
         for r in rows:
             best[int(r[3])] = min(best[int(r[3])], float(r[4]) * 1e3 / batch)   # s per batch -> ms per image
         runs += 1
     return (best, runs) if runs else (None, 0)
+
+
+def placement_and_state(raw: str):
+    """Phone runs: launcher placement (every sample on the requested CPU?) and core ceiling / thermal per round."""
+    pl = sorted(glob.glob(os.path.join(raw, "placement_r*.txt")))
+    if not pl:
+        return None
+    runs = ok = 0
+    for f in pl:
+        for line in open(f):
+            j = json.loads(line[line.index("{"):])
+            runs += 1
+            ok += (j["exit"] == 0 and j["allowed_mismatch_samples"] == 0
+                   and set(j["cpu_hist"]) == {j["cpus_requested"]})
+    caps, thermal = set(), set()
+    for f in sorted(glob.glob(os.path.join(raw, "state_r*.txt"))):
+        for line in open(f):
+            m = re.search(r"max_khz=(\d+)", line)
+            caps.add(int(m.group(1)) if m else None)
+            m = re.search(r"Thermal Status: (\d+)", line)
+            thermal.add(int(m.group(1)) if m else None)
+    return {"runs": runs, "runs_all_samples_on_requested_cpu": ok,
+            "core_ceiling_mhz": sorted(c // 1000 for c in caps if c), "thermal_status": sorted(t for t in thermal if t is not None)}
 
 
 def report(root: str) -> None:
@@ -131,6 +177,7 @@ def report(root: str) -> None:
             "ratio_all_16": round(tot(t1) / tot(unf), 2),
             "bitino_whole_network_ms": round(whole, 3) if whole else None,
             "tabv2_correctness_test": meta.get("tabv2_correctness_test"),
+            "placement_and_state": placement_and_state(raw),
         })
     out = {"schema": "bitino.h2h_tabv2.v1", "doc": "docs/comparison-tabv2.md", "targets": targets}
     json.dump(out, open(os.path.join(root, "summary.json"), "w"), indent=1, ensure_ascii=False)
@@ -148,7 +195,13 @@ def report(root: str) -> None:
         md += [f"| **all 16** | **{a['tabv2_b1']:.2f}** | {a['tabv2_b8_per_image']:.2f} | **{a['bitino_unfused']:.2f}** | "
                f"{a['bitino_deployed']:.2f} | **{t['ratio_all_16']:.1f}×** |", "",
                f"Bitino, whole network (float stem, head and glue included): {t['bitino_whole_network_ms']:.2f} ms. "
-               f"Rounds: {', '.join(f'{k} {v}' for k, v in t['rounds'].items())}. TABv2 correctness test: {t['tabv2_correctness_test']}.", ""]
+               f"Rounds: {', '.join(f'{k} {v}' for k, v in t['rounds'].items())}. TABv2 correctness test: {t['tabv2_correctness_test']}."]
+        ps = t["placement_and_state"]
+        if ps:
+            md += ["", f"Placement: {ps['runs_all_samples_on_requested_cpu']} of {ps['runs']} runs with every sample on the requested "
+                       f"core (the others are left out). Core ceiling during the rounds: {', '.join(map(str, ps['core_ceiling_mhz']))} MHz; thermal status "
+                       f"{', '.join(map(str, ps['thermal_status']))}."]
+        md.append("")
     open(os.path.join(root, "summary.md"), "w").write("\n".join(md))
     print("\n".join(md))
 

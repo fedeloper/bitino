@@ -104,25 +104,40 @@ EOF2
 
 device() {   # needs the phones (USB adb); every command on a phone runs under its device lock
   local P="${BITINO_BENCH_ARM64:-build/android-arm64/bitino_bench}" T=/data/local/tmp/bitino_tabv2 spec serial tag cpu
+  # One round on the phone: TABv2 batch 1 and 8, Bitino deployed and unfused, every run under the same launcher
+  # (tools/h2h_run.c: pins before exec, samples where each thread runs); core clock and thermal status before / after.
+  cat > "$WORK/round.sh" <<'EOS'
+#!/system/bin/sh
+cpu=$1; o=$2; cd /data/local/tmp/bitino_tabv2 || exit 1; rm -rf "$o"; mkdir -p "$o" out/measurements
+st() { echo "$1 max_khz=$(cat /sys/devices/system/cpu/cpu$cpu/cpufreq/scaling_max_freq) cur_khz=$(cat /sys/devices/system/cpu/cpu$cpu/cpufreq/scaling_cur_freq) $(dumpsys thermalservice 2>/dev/null | grep -m1 'Thermal Status')" >> "$o/state.txt"; }
+run() { name=$1; shift; ./h2h_run_arm64 --cpus "$cpu" -- "$@" >"$o/stdout.txt" 2>"$o/h.txt" || { echo "$name failed" >&2; cat "$o/h.txt" >&2; exit 1; }; echo "$name $(grep H2H_RUN "$o/h.txt")" >> "$o/placement.txt"; }
+st start
+for b in 1 8; do rm -f out/measurements/*.csv; run tab_b$b ./tabv2_arm64_b$b final bnn layer; cat out/measurements/*.csv > "$o/tab_b$b.csv"; done
+run bitino ./bitino_bench --model model.bitino --threads 1 --affinity "$cpu" --warmup 20 --iterations 100 --profile --json "$o/bitino.json"
+run bitino_nofuse ./bitino_bench --model model.bitino --threads 1 --affinity "$cpu" --warmup 20 --iterations 100 --profile --no-bit-outputs --no-epilogues --no-fuse --json "$o/bitino_nofuse.json"
+st end; rm -f "$o/h.txt" "$o/stdout.txt"
+EOS
   for spec in $PHONES; do
     IFS=: read -r serial tag cpu <<< "$spec"
     local D="$OUT/$tag-cpu$cpu"; mkdir -p "$D/raw"
     local L="/tmp/bitino-device-$serial.lock" A="$ADB -s $serial"
-    flock "$L" sh -c "$A shell mkdir -p $T/out/measurements && $A push -q '$WORK/bin/tabv2_arm64_b1' '$WORK/bin/tabv2_arm64_b8' \
-      '$WORK/bin/h2h_run_arm64' '$P' '$MODEL' $T/ && $A shell chmod +x $T/tabv2_arm64_b1 $T/tabv2_arm64_b8 $T/h2h_run_arm64 $T/bitino_bench"
-    flock "$L" $A shell "cd $T && ./h2h_run_arm64 --cpus $cpu -- ./tabv2_arm64_b1 final bnn test && ./h2h_run_arm64 --cpus $cpu -- ./tabv2_arm64_b8 final bnn test" \
-      > "$WORK/tabv2_test_$tag-cpu$cpu.log" 2>&1 && ok=passed || ok=FAILED
+    flock "$L" $A shell mkdir -p $T/out/measurements
+    flock "$L" $A push -q "$WORK/bin/tabv2_arm64_b1" "$WORK/bin/tabv2_arm64_b8" "$WORK/bin/h2h_run_arm64" "$WORK/round.sh" "$P" $T/
+    flock "$L" $A push -q "$MODEL" $T/model.bitino
+    flock "$L" $A shell chmod +x $T/tabv2_arm64_b1 $T/tabv2_arm64_b8 $T/h2h_run_arm64 $T/round.sh $T/bitino_bench
+    if flock "$L" $A shell "cd $T && ./h2h_run_arm64 --cpus $cpu -- ./tabv2_arm64_b1 final bnn test && ./h2h_run_arm64 --cpus $cpu -- ./tabv2_arm64_b8 final bnn test" \
+        > "$WORK/tabv2_test_$tag-cpu$cpu.log" 2>&1; then ok="passed (TABv2 \`final bnn test\` on the phone, batch 1 and 8, all 7 shapes)"; else ok=FAILED; fi
+    echo "$tag cpu$cpu: TABv2 correctness test $ok"
     for r in $(seq 1 "$ROUNDS"); do
-      for b in 1 8; do
-        flock "$L" $A shell "cd $T && rm -f out/measurements/*.csv && ./h2h_run_arm64 --cpus $cpu -- ./tabv2_arm64_b$b final bnn layer >/dev/null && cat out/measurements/*.csv" \
-          > "$D/raw/tab_b${b}_r$r.csv"
+      flock "$L" $A shell sh $T/round.sh "$cpu" "$T/res/r$r"
+      local tmp; tmp=$(mktemp -d); flock "$L" $A pull -q "$T/res/r$r" "$tmp/"
+      for f in tab_b1.csv tab_b8.csv bitino.json bitino_nofuse.json placement.txt state.txt; do
+        cp "$tmp/r$r/$f" "$D/raw/${f%.*}_r$r.${f##*.}"
       done
-      flock "$L" $A shell "cd $T && ./bitino_bench --model model.bitino --threads 1 --affinity $cpu --warmup 20 --iterations 100 --profile --json b.json >/dev/null 2>&1; cat b.json" > "$D/raw/bitino_r$r.json"
-      flock "$L" $A shell "cd $T && ./bitino_bench --model model.bitino --threads 1 --affinity $cpu --warmup 20 --iterations 100 --profile --no-bit-outputs --no-epilogues --no-fuse --json b.json >/dev/null 2>&1; cat b.json" > "$D/raw/bitino_nofuse_r$r.json"
-      echo "$tag cpu$cpu round $r done"
+      rm -rf "$tmp"; echo "$tag cpu$cpu round $r: $(tr '\n' ' ' < "$D/raw/state_r$r.txt")"
     done
-    TABV2_COMMIT=$TABV2_COMMIT plan "$D/plan.json" "$tag cpu$cpu" arm64-neon "$MODEL" \
-      "{\"serial\": \"$serial\", \"bitino_bench_sha256\": \"$(sha256sum "$P" | cut -d' ' -f1)\", \"tabv2_correctness_test\": \"$ok\"}"
+    TABV2_COMMIT=$TABV2_COMMIT plan "$D/plan.json" "$tag ($serial) cpu$cpu" arm64-neon "$MODEL" \
+      "{\"bitino_bench_sha256\": \"$(sha256sum "$P" | cut -d' ' -f1)\", \"tabv2_binaries_sha256\": {\"b1\": \"$(sha256sum "$WORK/bin/tabv2_arm64_b1" | cut -d' ' -f1)\", \"b8\": \"$(sha256sum "$WORK/bin/tabv2_arm64_b8" | cut -d' ' -f1)\"}, \"tabv2_flags\": \"NDK r27 clang -O3 -DARM_NEON -march=armv8.2-a+dotprod -flax-vector-conversions -Wno-implicit-int\", \"tabv2_correctness_test\": \"$ok\"}"
   done
 }
 

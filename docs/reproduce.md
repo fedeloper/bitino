@@ -13,7 +13,7 @@ root); everything else runs on a Linux x86-64 host.
 | Thread scaling (1, 2, 4, 8 threads) | `results/speed_<device>.json`, plans `threads_*` | `ANDROID_SERIAL=<serial> CORES=<cores, fastest first> scripts/device_threads_bench.sh` |
 | Faster than Larq Compute Engine and TensorFlow Lite | `reports/h2h/` | `scripts/h2h_lce_tflite.sh` ([comparison-lce-tflite.md](comparison-lce-tflite.md)) |
 | Faster than daBNN | `reports/h2h_dabnn/` | `scripts/h2h_dabnn.sh` ([comparison-dabnn.md](comparison-dabnn.md)) |
-| Faster than TABv2 (binary conv layers, x86) | `reports/h2h_tabv2/` | `scripts/h2h_tabv2.sh` ([comparison-tabv2.md](comparison-tabv2.md)) |
+| Faster than TABv2 (binary conv layers) | `reports/h2h_tabv2/` | `scripts/h2h_tabv2.sh` ([comparison-tabv2.md](comparison-tabv2.md)) |
 | Measured energy per inference (OnePlus Open) | `reports/energy_oneplus/combined.md` | `tools/energy_oneplus.py run --out <dir>` (needs the OPLUS battery service; other phones expose no battery current without root) |
 | QONNX import reproduces the published files | `reports/qonnx_phase1/summary.json` | `tools/qonnx_phase1_acceptance.py` ([qonnx-phase1.md](qonnx-phase1.md)) |
 | Your own phone | your JSON | `scripts/bench_my_phone.sh` ([benchmark-your-phone.md](benchmark-your-phone.md)) |

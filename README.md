@@ -226,9 +226,17 @@ share, and tunes how many threads each layer uses. How it works: [docs/threads.m
 Bitino is 1.60–2.05× faster on five arm64 cores (Cortex-X3, A715, A510, A75; geometric mean 1.81×) and 6.5–7.5×
 faster on a 32-bit Cortex-A53, with less peak memory. Method and data: [docs/comparison-dabnn.md](docs/comparison-dabnn.md).
 
-**Against TABv2** (IEEE TVLSI 2026, a ternary/binary layer library). On ReActNet-18's binary convolutions, 1 thread,
-Bitino's layers are 1.6–4.9× faster than TABv2's own kernels, and 3.3× faster over all 16 layers (6.6 ms vs 21.4 ms).
-This was measured on x86 (AVX2, Intel i9-14900K), TABv2's main CPU target; the phone run is still to do. Method and
+**Against TABv2** (IEEE TVLSI 2026, a ternary/binary layer library). On ReActNet-18's 16 binary convolutions, 1
+thread, Bitino's layers are faster than TABv2's own kernels on every shape:
+
+| Core | Bitino vs TABv2, 16 binary convs |
+|---|---|
+| OnePlus Open (Cortex-X3) | **3.4× faster** (5.4 vs 18.0 ms; 2.8–4.0× per shape) |
+| OnePlus Open (Cortex-A715) | **2.3× faster** (13.0 vs 29.9 ms; 2.0–2.7×) |
+| OnePlus Open (Cortex-A510) | **3.7× faster** (26.7 vs 99.6 ms; 2.9–4.9×) |
+| Intel i9-14900K (AVX2) | **3.3× faster** (6.6 vs 21.4 ms; 1.6–4.9×) |
+
+On every core, Bitino runs the whole network in less time than TABv2 needs for the binary layers alone. Method and
 data: [docs/comparison-tabv2.md](docs/comparison-tabv2.md).
 
 <!-- generated:community -->

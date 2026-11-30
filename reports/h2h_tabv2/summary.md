@@ -17,3 +17,54 @@ Ratio = TABv2 batch 1 ÷ Bitino unfused (> 1: Bitino faster).
 | **all 16** | **21.38** | 21.99 | **6.56** | 6.90 | **3.3×** |
 
 Bitino, whole network (float stem, head and glue included): 10.42 ms. Rounds: tabv2_b1 3, tabv2_b8 3, bitino 3, bitino_nofuse 3. TABv2 correctness test: passed (TABv2 `final bnn test`, batch 1 and 8, all 7 shapes: its kernel vs its reference direct convolution).
+
+## oneplus-open (e3698ea7) cpu0 (arm64-neon)
+
+| binary conv (count) | TABv2 batch 1 | TABv2 batch 8, per image | Bitino unfused | Bitino deployed | ratio |
+|---|---:|---:|---:|---:|---:|
+| 64→64 @56×56 (×4) | 9.651 | 10.688 | 2.081 | 2.369 | 4.6× |
+| 64→128 @56×56, stride 2 (×1) | 5.194 | 5.359 | 1.062 | 1.153 | 4.9× |
+| 128→128 @28×28 (×3) | 6.373 | 6.424 | 1.829 | 1.950 | 3.5× |
+| 128→256 @28×28, stride 2 (×1) | 3.286 | 3.295 | 0.928 | 0.970 | 3.5× |
+| 256→256 @14×14 (×3) | 5.486 | 5.547 | 1.704 | 1.749 | 3.2× |
+| 256→512 @14×14, stride 2 (×1) | 2.675 | 2.683 | 0.873 | 0.889 | 3.1× |
+| 512→512 @7×7 (×3) | 4.739 | 4.736 | 1.653 | 1.697 | 2.9× |
+| **all 16** | **99.55** | 104.21 | **26.74** | 28.68 | **3.7×** |
+
+Bitino, whole network (float stem, head and glue included): 54.60 ms. Rounds: tabv2_b1 5, tabv2_b8 5, bitino 5, bitino_nofuse 5. TABv2 correctness test: passed (TABv2 `final bnn test` on the phone, batch 1 and 8, all 7 shapes).
+
+Placement: 20 of 20 runs with every sample on the requested core (the others are left out). Core ceiling during the rounds: 2016 MHz; thermal status 0.
+
+## oneplus-open (e3698ea7) cpu4 (arm64-neon)
+
+| binary conv (count) | TABv2 batch 1 | TABv2 batch 8, per image | Bitino unfused | Bitino deployed | ratio |
+|---|---:|---:|---:|---:|---:|
+| 64→64 @56×56 (×4) | 2.728 | 2.802 | 1.001 | 1.118 | 2.7× |
+| 64→128 @56×56, stride 2 (×1) | 1.403 | 1.406 | 0.515 | 0.530 | 2.7× |
+| 128→128 @28×28 (×3) | 1.930 | 1.911 | 0.883 | 0.936 | 2.2× |
+| 128→256 @28×28, stride 2 (×1) | 0.974 | 0.967 | 0.445 | 0.452 | 2.2× |
+| 256→256 @14×14 (×3) | 1.726 | 1.731 | 0.834 | 0.858 | 2.1× |
+| 256→512 @14×14, stride 2 (×1) | 0.865 | 0.890 | 0.421 | 0.422 | 2.1× |
+| 512→512 @7×7 (×3) | 1.602 | 1.596 | 0.809 | 0.824 | 2.0× |
+| **all 16** | **29.93** | 30.19 | **12.96** | 13.73 | **2.3×** |
+
+Bitino, whole network (float stem, head and glue included): 24.98 ms. Rounds: tabv2_b1 5, tabv2_b8 5, bitino 5, bitino_nofuse 5. TABv2 correctness test: passed (TABv2 `final bnn test` on the phone, batch 1 and 8, all 7 shapes).
+
+Placement: 20 of 20 runs with every sample on the requested core (the others are left out). Core ceiling during the rounds: 1785 MHz; thermal status 0.
+
+## oneplus-open (e3698ea7) cpu7 (arm64-neon)
+
+| binary conv (count) | TABv2 batch 1 | TABv2 batch 8, per image | Bitino unfused | Bitino deployed | ratio |
+|---|---:|---:|---:|---:|---:|
+| 64→64 @56×56 (×4) | 1.660 | 1.730 | 0.413 | 0.492 | 4.0× |
+| 64→128 @56×56, stride 2 (×1) | 0.844 | 0.868 | 0.211 | 0.228 | 4.0× |
+| 128→128 @28×28 (×3) | 1.177 | 1.189 | 0.364 | 0.401 | 3.2× |
+| 128→256 @28×28, stride 2 (×1) | 0.590 | 0.601 | 0.184 | 0.190 | 3.2× |
+| 256→256 @14×14 (×3) | 1.029 | 1.058 | 0.341 | 0.360 | 3.0× |
+| 256→512 @14×14, stride 2 (×1) | 0.513 | 0.553 | 0.175 | 0.176 | 2.9× |
+| 512→512 @7×7 (×3) | 0.945 | 0.986 | 0.340 | 0.344 | 2.8× |
+| **all 16** | **18.04** | 18.64 | **5.36** | 5.87 | **3.4×** |
+
+Bitino, whole network (float stem, head and glue included): 10.77 ms. Rounds: tabv2_b1 5, tabv2_b8 5, bitino 4, bitino_nofuse 5. TABv2 correctness test: passed (TABv2 `final bnn test` on the phone, batch 1 and 8, all 7 shapes).
+
+Placement: 19 of 20 runs with every sample on the requested core (the others are left out). Core ceiling during the rounds: 2227 MHz; thermal status 0.
