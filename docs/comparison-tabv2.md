@@ -82,8 +82,9 @@ allocation favours TABv2, by about 1 %.
 
 **Where the gap comes from**
 * **Input preparation and the GEMM.** The gap is largest on the 56×56 layers, where input preparation weighs most.
-  TABv2 reads float NCHW input and builds the bit rows value by value; on x86 its 3×3 path converts each value to
-  double precision before comparing. Its GEMM computes one output at a time without register tiling, on both ISAs.
+  TABv2 reads float NCHW input and builds the bit rows a few values at a time (4 per AVX2 vector, 2 per Neon vector),
+  converting each value to double precision before comparing it with the threshold, on both ISAs. Its GEMM computes
+  one output at a time without register tiling, on both ISAs.
 * **TABv2 comes closest on the A715 (2.3×) and the A75 (2.4×).** Both cores have two 128-bit vector pipes, against
   the X3's four. Bitino's binary GEMM is vector-bound (it fills the X3's vector issue slots), so it loses more on these
   cores than TABv2's less vector-bound code: Bitino is 2.4× slower on the A715 than on the X3, TABv2 only 1.7×. This
@@ -165,7 +166,9 @@ allocation favours TABv2, by about 1 %.
 
 ## What was not done
 
-* **32-bit ARM.** The Redmi 9A (armeabi-v7a) was not run. TABv2's Neon intrinsics also exist on 32-bit ARM, but no
-  32-bit build was tried.
+* **32-bit ARM.** TABv2 does not build for 32-bit ARM. Its GEMM kernels compile for ARMv7 Neon, but its Neon input
+  preparation (`binarize2row_arm_neon.c`, `ternarize2row_arm_neon.c`) uses double-precision vectors (`float64x2_t`,
+  `vcvt_f64_f32`, `vcltq_f64`), which exist only on AArch64. So the 32-bit Redmi 9A (armeabi-v7a) is not compared;
+  running it there would need a port of that code.
 * **End-to-end networks in TABv2.** It has no model format or converter; its paper times layers and synthetic
   networks.
