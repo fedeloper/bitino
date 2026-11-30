@@ -1,0 +1,24 @@
+{
+ "label": "host Intel Core i9-14900K (P-core), core 4",
+ "isa": "x86-64-avx2",
+ "model": "artifacts/ab-bnn-imagenet-reactnet18/model.bitino",
+ "model_sha256": "16342361888355ce200e69de2fa7dae88a7d806b7549ea6bf90ffe0e17edc748",
+ "tabv2": {
+  "repo": "https://github.com/fpgasystems/FasterTNN",
+  "commit": "95de88bca9461588303051674c23d89cf853f488",
+  "patch": "tools/h2h_tabv2.py patch",
+  "binaries_sha256": {
+   "tabv2_x86_b1": "daa33cadc316328e052374d190af796e146f4e7239ca23db9627d6ce06dabd01",
+   "tabv2_x86_b8": "e068b690afe6bfda0c1030de111d8d9bb2592e2374e7b53bdeae7595c7d4ebf7"
+  },
+  "flags": "gcc -O3 -DAVX2 -DBATCH={1,8} -Iinclude -march=core-avx2 -mavx2 -mpopcnt"
+ },
+ "bitino_commit": "bd7167a2 (runtime identical to public release commit 5906441)",
+ "bitino_bench_sha256": "1a7604cf4f8e1a40b6e5befccecabc9e170837df420c2fae36f74c8cc8d794e3",
+ "clock": "cpufreq powersave, scaling_max_freq 3.2 GHz on every core (the host's setting, unchanged)",
+ "pinning": "TABv2: taskset -c 4; Bitino: --affinity 4",
+ "load": "the machine was running two unrelated training jobs (about 9 of 32 logical CPUs busy); the two libraries were run alternately, 3 rounds, and each configuration's best round is kept",
+ "tabv2_correctness_test": "passed (TABv2 `final bnn test`, batch 1 and 8, all 7 shapes: its kernel vs its reference direct convolution)",
+ "date": "2026-11-30",
+ "redacted": "device.hostname in raw/*.json replaced by 'host'; console logs not kept (the JSON holds the same numbers)"
+}

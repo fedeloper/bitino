@@ -226,6 +226,11 @@ share, and tunes how many threads each layer uses. How it works: [docs/threads.m
 Bitino is 1.60–2.05× faster on five arm64 cores (Cortex-X3, A715, A510, A75; geometric mean 1.81×) and 6.5–7.5×
 faster on a 32-bit Cortex-A53, with less peak memory. Method and data: [docs/comparison-dabnn.md](docs/comparison-dabnn.md).
 
+**Against TABv2** (IEEE TVLSI 2026, a ternary/binary layer library). On ReActNet-18's binary convolutions, 1 thread,
+Bitino's layers are 1.6–4.9× faster than TABv2's own kernels, and 3.3× faster over all 16 layers (6.6 ms vs 21.4 ms).
+This was measured on x86 (AVX2, Intel i9-14900K), TABv2's main CPU target; the phone run is still to do. Method and
+data: [docs/comparison-tabv2.md](docs/comparison-tabv2.md).
+
 <!-- generated:community -->
 **Your phone.** No community submissions yet. One command measures any Android phone (no root): [docs/benchmark-your-phone.md](docs/benchmark-your-phone.md).
 <!-- /generated:community -->

@@ -1,0 +1,1871 @@
+{
+ "bitino_version": "0.1.0",
+ "build": {
+  "compiler": "15.2.0",
+  "flags": " -O3 -DNDEBUG -Wall -Wextra -Wno-unused-parameter -ffp-contract=off -march=x86-64 -mtune=generic",
+  "type": "Release"
+ },
+ "config": {
+  "affinity": "4",
+  "affinity_errors": 0,
+  "auto_threads": {
+   "all_threads_run_ms": 0,
+   "enabled": true,
+   "node_threads": {
+    "1": 106
+   },
+   "tuned_run_ms": 0,
+   "tuning_runs": 0
+  },
+  "bit_outputs": false,
+  "fuse": false,
+  "host_epilogues": false,
+  "iterations": 100,
+  "nodes": 106,
+  "parallel_for_per_run": 122,
+  "plan_rewrites": {
+   "absorbed_nodes": 0,
+   "aliased_reshapes": 0,
+   "bit_outputs": 0,
+   "folded_thresholds": 0,
+   "fused_nodes": 0,
+   "hosted_epilogues": 0,
+   "i8_absorbed_luts": 0,
+   "i8_add_twins": 0,
+   "i8_bit_outputs": 0,
+   "i8_composed_luts": 0,
+   "i8_folded_luts": 0,
+   "i8_interval_folds": 0,
+   "i8_lut_twins": 0,
+   "i8_merged_nodes": 0,
+   "i8_removed_luts": 0,
+   "runtime_thresholds": 0,
+   "shared_binarizations": 0
+  },
+  "pool_dispatches_per_run": 0,
+  "pool_threads": 1,
+  "prewarm": {
+   "cpus": 1,
+   "max_ms": 1000,
+   "ms": 0.427289993,
+   "pinned": 1
+  },
+  "profile": true,
+  "reuse_memory": true,
+  "spin_run": true,
+  "spin_us": 0,
+  "stage": "all",
+  "threads": 1,
+  "unpinned_threads_after": 0,
+  "warmup": 20,
+  "warmup_runs": 20
+ },
+ "cpu_freq_after": [
+  {
+   "cpu": 0,
+   "cur_khz": 2783768,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 1,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 2,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 3,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 4,
+   "cur_khz": 3200000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 5,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 6,
+   "cur_khz": 3200000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 7,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 8,
+   "cur_khz": 3200000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 9,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 10,
+   "cur_khz": 2017610,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 11,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 12,
+   "cur_khz": 3200122,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 13,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 14,
+   "cur_khz": 3143899,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 15,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 16,
+   "cur_khz": 800230,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 17,
+   "cur_khz": 800566,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 18,
+   "cur_khz": 1717008,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 19,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 20,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 21,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 22,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 23,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 24,
+   "cur_khz": 1420276,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 25,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 26,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 27,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 28,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 29,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 30,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 31,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  }
+ ],
+ "cpu_freq_before": [
+  {
+   "cpu": 0,
+   "cur_khz": 952506,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 1,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 2,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 3,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 4,
+   "cur_khz": 1193745,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 5,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 6,
+   "cur_khz": 2491442,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 7,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 8,
+   "cur_khz": 3200000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 9,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 10,
+   "cur_khz": 829239,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 11,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 12,
+   "cur_khz": 2804870,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 13,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 14,
+   "cur_khz": 814890,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 15,
+   "cur_khz": 800000,
+   "max_khz": 3200000
+  },
+  {
+   "cpu": 16,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 17,
+   "cur_khz": 800625,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 18,
+   "cur_khz": 2399974,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 19,
+   "cur_khz": 2400265,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 20,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 21,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 22,
+   "cur_khz": 1157965,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 23,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 24,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 25,
+   "cur_khz": 2400042,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 26,
+   "cur_khz": 2401075,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 27,
+   "cur_khz": 2399434,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 28,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 29,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 30,
+   "cur_khz": 1894720,
+   "max_khz": 2400000
+  },
+  {
+   "cpu": 31,
+   "cur_khz": 800000,
+   "max_khz": 2400000
+  }
+ ],
+ "device": {
+  "cpu_features": "x86_64: popcnt avx2 fma bmi2 avxvnni",
+  "cpu_model": " Intel(R) Core(TM) i9-14900K",
+  "hostname": "host",
+  "kernel": "7.0.0-44-generic",
+  "online_cpus": "0-31"
+ },
+ "kernels": {
+  "activation.float_opt_avx2": 16,
+  "add.float_opt_avx2": 16,
+  "avgpool2d.float_opt_avx2": 3,
+  "bconv2d.avx2": 16,
+  "channel_affine.float_opt_avx2": 48,
+  "conv2d.float_opt_avx2": 4,
+  "dense.float_opt_avx2": 1,
+  "global_avg_pool.float_opt_avx2": 1,
+  "maxpool2d.float_opt_avx2": 1
+ },
+ "label": "",
+ "latency": {
+  "load_ms": 17.694528,
+  "max_ms": 11.076389,
+  "mean_ms": 10.9449657,
+  "median_ms": 10.94023,
+  "min_ms": 10.900594,
+  "n": 100,
+  "p90_ms": 10.9747359,
+  "p95_ms": 10.9900072,
+  "samples_ms": [
+   10.936215,
+   10.915708,
+   10.957005,
+   10.941524,
+   10.91713,
+   10.925809,
+   10.906633,
+   10.927575,
+   10.935584,
+   10.98215,
+   10.939886,
+   10.940574,
+   10.937496,
+   10.961182,
+   10.946925,
+   10.967688,
+   10.961475,
+   10.941045,
+   10.935448,
+   10.957058,
+   10.93566,
+   10.955439,
+   10.93706,
+   10.925282,
+   10.924799,
+   10.953151,
+   10.928251,
+   10.949972,
+   10.945472,
+   10.954058,
+   10.943911,
+   10.941445,
+   10.996451,
+   11.029293,
+   10.985433,
+   10.954995,
+   10.959098,
+   11.076389,
+   10.942387,
+   10.92984,
+   10.934376,
+   10.929462,
+   10.954804,
+   10.914945,
+   10.949492,
+   10.900594,
+   10.944872,
+   10.939163,
+   10.93179,
+   10.910699,
+   10.90673,
+   10.900708,
+   10.925659,
+   10.931681,
+   10.938347,
+   10.954563,
+   10.933859,
+   11.037322,
+   10.923997,
+   10.932492,
+   10.960578,
+   10.941692,
+   10.968941,
+   10.936885,
+   10.939698,
+   10.934081,
+   10.934616,
+   10.972149,
+   10.956414,
+   10.926629,
+   10.923584,
+   10.922992,
+   10.90691,
+   10.931784,
+   10.943546,
+   10.949098,
+   10.959988,
+   10.978619,
+   10.957791,
+   10.916907,
+   10.932705,
+   10.92672,
+   10.955764,
+   10.911548,
+   10.960361,
+   10.928077,
+   10.960229,
+   10.956615,
+   10.929049,
+   10.998665,
+   10.977543,
+   10.951369,
+   10.944198,
+   10.924237,
+   10.925871,
+   10.910294,
+   10.925004,
+   10.974424,
+   10.989668,
+   10.953275
+  ],
+  "session_prepare_ms": 5.57616597,
+  "stddev_ms": 0.0275440225,
+  "throughput_per_s": 91.4057565,
+  "timed_wall_ms": 1094.50096
+ },
+ "memory": {
+  "activation_bytes": 5423008,
+  "model_mapped": true,
+  "prepacked_bytes": 4309440,
+  "released_constant_bytes": 2756608,
+  "rss_after_load_kb": 9368,
+  "rss_after_run_kb": 18428,
+  "rss_after_session_kb": 18240,
+  "rss_start_kb": 4248,
+  "vm_hwm_kb": 20048
+ },
+ "model": {
+  "constant_bytes": 4225952,
+  "data_sha256": "ecce5fe851958c0699860361af3f4277223eda1d2d07e4d44503b308acd74abc",
+  "file_bytes": 4266496,
+  "hash_verified": true,
+  "inputs": [
+   {
+    "dtype": "f32",
+    "name": "input",
+    "shape": [
+     1,
+     224,
+     224,
+     3
+    ]
+   }
+  ],
+  "manifest": {
+   "conversion": {
+    "adapter": "bitino.adapters.torch_abbnn",
+    "binarize_note": "deployable: 0 -> +1 at binarization; differs from torch.sign only for exact zeros",
+    "date_utc": "2026-10-29T15:06:28.869180+00:00",
+    "input_binarize": "ge",
+    "passes": {
+     "fold_affine_into_conv": 0,
+     "fold_relu_into_producer": 0,
+     "prune_unused_constants": 0
+    },
+    "python": "3.12.7",
+    "tool": "tools/convert_abbnn.py",
+    "torch": "2.6.0+cu124"
+   },
+   "input": {
+    "dtype": "f32",
+    "layout": "NHWC",
+    "name": "input",
+    "preprocessing": "torchvision 0.21.0+cu124 / PIL 12.2.0: PIL.Image.open(f).convert('RGB') -> transforms.Resize(256) [InterpolationMode.BILINEAR, antialias=True, short side 256] -> transforms.CenterCrop(224) -> transforms.ToTensor() -> transforms.Normalize((0.485, 0.456, 0.406), (0.229, 0.224, 0.225)); CHW -> HWC (AB-BNN Inference/ImageNet.ipynb transform_test)",
+    "shape": [
+     1,
+     224,
+     224,
+     3
+    ]
+   },
+   "layer_precision": [
+    {
+     "activations": "fp32",
+     "layer": "conv1",
+     "op": "Conv2D",
+     "source": "ScaledStdConv2d",
+     "weights": "fp32 (weight standardization + gain folded)"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer1.0.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer1.0.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer1.1.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer1.1.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer1.2.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer1.2.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer1.3.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer1.3.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer2.0.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 2,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32 (W1A-fp)",
+     "layer": "layer2.0.downsample.1",
+     "op": "Conv2D",
+     "source": "HardBinaryScaledStdConv2d (1x1, after AvgPool2d)",
+     "weights": "binary (+-gain*mean|W_std| per channel, stored as fp32)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer2.0.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer2.1.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer2.1.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer2.2.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer2.2.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer2.3.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer2.3.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer3.0.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 2,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32 (W1A-fp)",
+     "layer": "layer3.0.downsample.1",
+     "op": "Conv2D",
+     "source": "HardBinaryScaledStdConv2d (1x1, after AvgPool2d)",
+     "weights": "binary (+-gain*mean|W_std| per channel, stored as fp32)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer3.0.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer3.1.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer3.1.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer3.2.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer3.2.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer3.3.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer3.3.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer4.0.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 2,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32 (W1A-fp)",
+     "layer": "layer4.0.downsample.1",
+     "op": "Conv2D",
+     "source": "HardBinaryScaledStdConv2d (1x1, after AvgPool2d)",
+     "weights": "binary (+-gain*mean|W_std| per channel, stored as fp32)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer4.0.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer4.1.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer4.1.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer4.2.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer4.2.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "binary",
+     "input_binarize": "ge",
+     "kernel": [
+      3,
+      3
+     ],
+     "layer": "layer4.3.conv1",
+     "op": "BConv2D",
+     "pad_value": 0,
+     "source": "HardBinaryScaledStdConv2d",
+     "source_binarize": "torch.sign (sign(0)=0)",
+     "stride": 1,
+     "weights": "binary (sign(W_std), per-channel gain*mean|W_std|*alpha)"
+    },
+    {
+     "activations": "fp32",
+     "layer": "layer4.3.prelu",
+     "op": "Activation(prelu)",
+     "source": "Q_PReLU",
+     "weights": "fp32 slopes, exact powers of two"
+    },
+    {
+     "activations": "fp32",
+     "layer": "fc",
+     "op": "Dense",
+     "source": "Linear",
+     "weights": "fp32"
+    }
+   ],
+   "model_id": "ab-bnn-imagenet-reactnet18",
+   "op_versions": {
+    "format": 1
+   },
+   "outputs": [
+    "logits"
+   ],
+   "schema": "bitino.manifest.v1",
+   "source": {
+    "checkpoint_file": "imagenet_reactnet18_step2.h5",
+    "checkpoint_sha256": "807030d146adbd691cb78a7e04e0046e8be4ca223e413b4a1ac41912f5a20db9",
+    "class": "Network.ReActNet_18_Qaw.ResNet18",
+    "framework": "pytorch",
+    "repo": "https://github.com/Ruichen0424/AB-BNN",
+    "repo_commit": "3485ea743fd5809d3c6b5129fdf97959bf0ac3ec",
+    "source_sha256": {
+     "Network/BNN.py": "35bd3c0593d70b99b06faaf21ffe9358c60c7e477e7a922f4b71cc6ce5e0940c",
+     "Network/ReActNet_18_Qaw.py": "7ad60ff002c9b6d1f0e8c92bc4f939e6f269a01e91f3afc581f9bf0303f1427e"
+    }
+   },
+   "variant": "fused, input_binarize=ge",
+   "weight_diagnostics": [
+    {
+     "layer": "layer1.0.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer1.1.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer1.2.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer1.3.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer2.0.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer2.0.downsample.1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer2.1.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer2.2.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer2.3.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer3.0.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer3.0.downsample.1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer3.1.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer3.2.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer3.3.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer4.0.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer4.0.downsample.1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer4.1.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer4.2.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    },
+    {
+     "layer": "layer4.3.conv1",
+     "sign_mismatch_f32_vs_f64": 0,
+     "zeros_f32": 0,
+     "zeros_f64": 0
+    }
+   ]
+  },
+  "path": "artifacts/ab-bnn-imagenet-reactnet18/model.bitino"
+ },
+ "profile": {
+  "nodes": [
+   {
+    "elems": 802816,
+    "kernel": "conv2d.float_opt_avx2",
+    "ms": 2.83044982,
+    "node": "conv1",
+    "op": "Conv2D"
+   },
+   {
+    "elems": 200704,
+    "kernel": "maxpool2d.float_opt_avx2",
+    "ms": 0.126920361,
+    "node": "maxpool",
+    "op": "MaxPool2D"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0440726697,
+    "node": "layer1.0.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 200704,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.520345499,
+    "node": "layer1.0.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 200704,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.0433672404,
+    "node": "layer1.0.add",
+    "op": "Add"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0291707805,
+    "node": "layer1.0.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 200704,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.0302746385,
+    "node": "layer1.0.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0206643003,
+    "node": "layer1.0.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0193416405,
+    "node": "layer1.1.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 200704,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.519679289,
+    "node": "layer1.1.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 200704,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.0419056302,
+    "node": "layer1.1.add",
+    "op": "Add"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0285046807,
+    "node": "layer1.1.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 200704,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.0202819511,
+    "node": "layer1.1.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0192904088,
+    "node": "layer1.1.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0193678123,
+    "node": "layer1.2.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 200704,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.520350229,
+    "node": "layer1.2.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 200704,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.0410723987,
+    "node": "layer1.2.add",
+    "op": "Add"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0278183898,
+    "node": "layer1.2.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 200704,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.0201967913,
+    "node": "layer1.2.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0191927701,
+    "node": "layer1.2.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0192595813,
+    "node": "layer1.3.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 200704,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.517383182,
+    "node": "layer1.3.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 200704,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.040539422,
+    "node": "layer1.3.add",
+    "op": "Add"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0272561106,
+    "node": "layer1.3.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 200704,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.0201630589,
+    "node": "layer1.3.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0194478393,
+    "node": "layer1.3.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 200704,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0193870881,
+    "node": "layer2.0.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 100352,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.252904831,
+    "node": "layer2.0.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 50176,
+    "kernel": "avgpool2d.float_opt_avx2",
+    "ms": 0.0186276805,
+    "node": "layer2.0.downsample.0",
+    "op": "AvgPool2D"
+   },
+   {
+    "elems": 100352,
+    "kernel": "conv2d.float_opt_avx2",
+    "ms": 0.13911696,
+    "node": "layer2.0.downsample.1",
+    "op": "Conv2D"
+   },
+   {
+    "elems": 100352,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.0133934399,
+    "node": "layer2.0.add",
+    "op": "Add"
+   },
+   {
+    "elems": 100352,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00938007832,
+    "node": "layer2.0.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 100352,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.00921360999,
+    "node": "layer2.0.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 100352,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00935106099,
+    "node": "layer2.0.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 100352,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00926789939,
+    "node": "layer2.1.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 100352,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.443263202,
+    "node": "layer2.1.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 100352,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.0112008488,
+    "node": "layer2.1.add",
+    "op": "Add"
+   },
+   {
+    "elems": 100352,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00922314048,
+    "node": "layer2.1.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 100352,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.00925457805,
+    "node": "layer2.1.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 100352,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00929702789,
+    "node": "layer2.1.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 100352,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00929586858,
+    "node": "layer2.2.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 100352,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.442964133,
+    "node": "layer2.2.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 100352,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.0112415391,
+    "node": "layer2.2.add",
+    "op": "Add"
+   },
+   {
+    "elems": 100352,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00966929018,
+    "node": "layer2.2.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 100352,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.00914187908,
+    "node": "layer2.2.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 100352,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0092261517,
+    "node": "layer2.2.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 100352,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00923153073,
+    "node": "layer2.3.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 100352,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.442417159,
+    "node": "layer2.3.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 100352,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.0109923804,
+    "node": "layer2.3.add",
+    "op": "Add"
+   },
+   {
+    "elems": 100352,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00920764029,
+    "node": "layer2.3.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 100352,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.00930836231,
+    "node": "layer2.3.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 100352,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00929323047,
+    "node": "layer2.3.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 100352,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00927943885,
+    "node": "layer3.0.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 50176,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.221941119,
+    "node": "layer3.0.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 25088,
+    "kernel": "avgpool2d.float_opt_avx2",
+    "ms": 0.0072022,
+    "node": "layer3.0.downsample.0",
+    "op": "AvgPool2D"
+   },
+   {
+    "elems": 50176,
+    "kernel": "conv2d.float_opt_avx2",
+    "ms": 0.136340751,
+    "node": "layer3.0.downsample.1",
+    "op": "Conv2D"
+   },
+   {
+    "elems": 50176,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.00550829142,
+    "node": "layer3.0.add",
+    "op": "Add"
+   },
+   {
+    "elems": 50176,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00469152004,
+    "node": "layer3.0.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 50176,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.00467234075,
+    "node": "layer3.0.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 50176,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0046524182,
+    "node": "layer3.0.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 50176,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0046873188,
+    "node": "layer3.1.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 50176,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.418777189,
+    "node": "layer3.1.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 50176,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.00542781055,
+    "node": "layer3.1.add",
+    "op": "Add"
+   },
+   {
+    "elems": 50176,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00461013973,
+    "node": "layer3.1.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 50176,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.00471460938,
+    "node": "layer3.1.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 50176,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00463101029,
+    "node": "layer3.1.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 50176,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00467692018,
+    "node": "layer3.2.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 50176,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.418493371,
+    "node": "layer3.2.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 50176,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.00533984721,
+    "node": "layer3.2.add",
+    "op": "Add"
+   },
+   {
+    "elems": 50176,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00465086102,
+    "node": "layer3.2.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 50176,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.00465659797,
+    "node": "layer3.2.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 50176,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0046459496,
+    "node": "layer3.2.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 50176,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00469397932,
+    "node": "layer3.3.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 50176,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.418083451,
+    "node": "layer3.3.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 50176,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.00534660012,
+    "node": "layer3.3.add",
+    "op": "Add"
+   },
+   {
+    "elems": 50176,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00462129116,
+    "node": "layer3.3.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 50176,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.00467006087,
+    "node": "layer3.3.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 50176,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00468345076,
+    "node": "layer3.3.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 50176,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00469373912,
+    "node": "layer4.0.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 25088,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.210611181,
+    "node": "layer4.0.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 12544,
+    "kernel": "avgpool2d.float_opt_avx2",
+    "ms": 0.00342156023,
+    "node": "layer4.0.downsample.0",
+    "op": "AvgPool2D"
+   },
+   {
+    "elems": 25088,
+    "kernel": "conv2d.float_opt_avx2",
+    "ms": 0.14110234,
+    "node": "layer4.0.downsample.1",
+    "op": "Conv2D"
+   },
+   {
+    "elems": 25088,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.00284941882,
+    "node": "layer4.0.add",
+    "op": "Add"
+   },
+   {
+    "elems": 25088,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00244108975,
+    "node": "layer4.0.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 25088,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.00239398986,
+    "node": "layer4.0.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 25088,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.0024157995,
+    "node": "layer4.0.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 25088,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00247861922,
+    "node": "layer4.1.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 25088,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.405707238,
+    "node": "layer4.1.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 25088,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.00266755968,
+    "node": "layer4.1.add",
+    "op": "Add"
+   },
+   {
+    "elems": 25088,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00238549054,
+    "node": "layer4.1.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 25088,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.00247640848,
+    "node": "layer4.1.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 25088,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00237976134,
+    "node": "layer4.1.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 25088,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00240676999,
+    "node": "layer4.2.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 25088,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.407672,
+    "node": "layer4.2.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 25088,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.00267069191,
+    "node": "layer4.2.add",
+    "op": "Add"
+   },
+   {
+    "elems": 25088,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00235115141,
+    "node": "layer4.2.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 25088,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.00241467923,
+    "node": "layer4.2.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 25088,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00239334166,
+    "node": "layer4.2.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 25088,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00240904838,
+    "node": "layer4.3.move0",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 25088,
+    "kernel": "bconv2d.avx2",
+    "ms": 0.406009838,
+    "node": "layer4.3.conv1",
+    "op": "BConv2D"
+   },
+   {
+    "elems": 25088,
+    "kernel": "add.float_opt_avx2",
+    "ms": 0.0026346007,
+    "node": "layer4.3.add",
+    "op": "Add"
+   },
+   {
+    "elems": 25088,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00234957129,
+    "node": "layer4.3.move1",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 25088,
+    "kernel": "activation.float_opt_avx2",
+    "ms": 0.00245048881,
+    "node": "layer4.3.prelu",
+    "op": "Activation"
+   },
+   {
+    "elems": 25088,
+    "kernel": "channel_affine.float_opt_avx2",
+    "ms": 0.00237809896,
+    "node": "layer4.3.move2",
+    "op": "ChannelAffine"
+   },
+   {
+    "elems": 512,
+    "kernel": "global_avg_pool.float_opt_avx2",
+    "ms": 0.00136498094,
+    "node": "avgpool",
+    "op": "GlobalAvgPool"
+   },
+   {
+    "elems": 1000,
+    "kernel": "dense.float_opt_avx2",
+    "ms": 0.0599072489,
+    "node": "fc",
+    "op": "Dense"
+   }
+  ],
+  "per_op_ms": {
+   "Activation": 0.156284045,
+   "Add": 0.24615772,
+   "AvgPool2D": 0.0292514408,
+   "BConv2D": 6.56660291,
+   "ChannelAffine": 0.50682377,
+   "Conv2D": 3.24700987,
+   "Dense": 0.0599072489,
+   "GlobalAvgPool": 0.00136498094,
+   "MaxPool2D": 0.126920361
+  }
+ },
+ "schema": "bitino.benchmark.v1",
+ "thermal_after_c": {
+  "x86_pkg_temp#2": 42
+ },
+ "thermal_before_c": {
+  "x86_pkg_temp#2": 40
+ },
+ "timestamp_utc": "2026-11-30T10:03:35Z"
+}

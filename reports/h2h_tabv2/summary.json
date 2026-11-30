@@ -1,0 +1,161 @@
+{
+ "schema": "bitino.h2h_tabv2.v1",
+ "doc": "docs/comparison-tabv2.md",
+ "targets": [
+  {
+   "dir": "2026-11-30/host-cpu4",
+   "label": "host Intel Core i9-14900K (P-core), core 4",
+   "isa": "x86-64-avx2",
+   "rounds": {
+    "tabv2_b1": 3,
+    "tabv2_b8": 3,
+    "bitino": 3,
+    "bitino_nofuse": 3
+   },
+   "layers": [
+    {
+     "shape": "64→64 @56×56",
+     "params_c_h_w_k_kh_kw_p_s": [
+      64,
+      56,
+      56,
+      64,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 4,
+     "tabv2_b1_ms": 2.5,
+     "tabv2_b8_ms_per_image": 2.5656,
+     "bitino_unfused_ms": 0.5192,
+     "bitino_deployed_ms": 0.5686,
+     "ratio_tabv2_over_bitino_unfused": 4.81
+    },
+    {
+     "shape": "64→128 @56×56, stride 2",
+     "params_c_h_w_k_kh_kw_p_s": [
+      64,
+      56,
+      56,
+      128,
+      3,
+      3,
+      1,
+      2
+     ],
+     "count": 1,
+     "tabv2_b1_ms": 1.245,
+     "tabv2_b8_ms_per_image": 1.2885,
+     "bitino_unfused_ms": 0.2529,
+     "bitino_deployed_ms": 0.2614,
+     "ratio_tabv2_over_bitino_unfused": 4.92
+    },
+    {
+     "shape": "128→128 @28×28",
+     "params_c_h_w_k_kh_kw_p_s": [
+      128,
+      28,
+      28,
+      128,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 3,
+     "tabv2_b1_ms": 1.409,
+     "tabv2_b8_ms_per_image": 1.4396,
+     "bitino_unfused_ms": 0.443,
+     "bitino_deployed_ms": 0.4666,
+     "ratio_tabv2_over_bitino_unfused": 3.18
+    },
+    {
+     "shape": "128→256 @28×28, stride 2",
+     "params_c_h_w_k_kh_kw_p_s": [
+      128,
+      28,
+      28,
+      256,
+      3,
+      3,
+      1,
+      2
+     ],
+     "count": 1,
+     "tabv2_b1_ms": 0.696,
+     "tabv2_b8_ms_per_image": 0.7224,
+     "bitino_unfused_ms": 0.2215,
+     "bitino_deployed_ms": 0.2253,
+     "ratio_tabv2_over_bitino_unfused": 3.14
+    },
+    {
+     "shape": "256→256 @14×14",
+     "params_c_h_w_k_kh_kw_p_s": [
+      256,
+      14,
+      14,
+      256,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 3,
+     "tabv2_b1_ms": 0.911,
+     "tabv2_b8_ms_per_image": 0.9399,
+     "bitino_unfused_ms": 0.4185,
+     "bitino_deployed_ms": 0.4302,
+     "ratio_tabv2_over_bitino_unfused": 2.18
+    },
+    {
+     "shape": "256→512 @14×14, stride 2",
+     "params_c_h_w_k_kh_kw_p_s": [
+      256,
+      14,
+      14,
+      512,
+      3,
+      3,
+      1,
+      2
+     ],
+     "count": 1,
+     "tabv2_b1_ms": 0.467,
+     "tabv2_b8_ms_per_image": 0.4922,
+     "bitino_unfused_ms": 0.2106,
+     "bitino_deployed_ms": 0.2115,
+     "ratio_tabv2_over_bitino_unfused": 2.22
+    },
+    {
+     "shape": "512→512 @7×7",
+     "params_c_h_w_k_kh_kw_p_s": [
+      512,
+      7,
+      7,
+      512,
+      3,
+      3,
+      1,
+      1
+     ],
+     "count": 3,
+     "tabv2_b1_ms": 0.669,
+     "tabv2_b8_ms_per_image": 0.6964,
+     "bitino_unfused_ms": 0.406,
+     "bitino_deployed_ms": 0.4135,
+     "ratio_tabv2_over_bitino_unfused": 1.65
+    }
+   ],
+   "all_16_binary_convs_ms": {
+    "tabv2_b1": 21.375,
+    "tabv2_b8_per_image": 21.993,
+    "bitino_unfused": 6.564,
+    "bitino_deployed": 6.904
+   },
+   "ratio_all_16": 3.26,
+   "bitino_whole_network_ms": 10.418,
+   "tabv2_correctness_test": "passed (TABv2 `final bnn test`, batch 1 and 8, all 7 shapes: its kernel vs its reference direct convolution)"
+  }
+ ]
+}
