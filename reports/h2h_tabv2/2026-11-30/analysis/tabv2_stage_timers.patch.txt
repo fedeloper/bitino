@@ -1,0 +1,37 @@
+--- a/src/tnns/tnns_cpu_mm_p2.c	2026-11-30 14:49:21.969650696 +0100
++++ b/src/tnns/tnns_cpu_mm_p2.c	2026-11-30 15:29:40.182277337 +0100
+@@ -1,3 +1,6 @@
++#include <time.h>
++#include <stdio.h>
++static double tp_now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec*1e3+t.tv_nsec*1e-6;}
+ #include "tnns/data.h"
+ #include "tnns/binarize2row.h"
+ #include "tnns/ternarize2row.h"
+@@ -48,7 +51,9 @@
+     int OW = (W_pack - KW) / W_stride + 1; // Output width
+ 
+     // Quantize and Img2Row
+-    int64_t *qx = b2r(x, q_thresholds, N, C, H, W, H_pad, W_pad, KH, KW, H_stride, W_stride); 
++    double tp0=tp_now();
++    int64_t *qx = b2r(x, q_thresholds, N, C, H, W, H_pad, W_pad, KH, KW, H_stride, W_stride);
++    double tp1=tp_now();
+        
+     // Bitwise GEMM and PReLU activation
+     int C_pack = (C + cntbits - 1) / cntbits; // Channels after bit-packing
+@@ -67,12 +72,15 @@
+     int OW = (W_pack - KW) / W_stride + 1; // Output width
+ 
+     // Quantize and Img2Row
+-    int64_t *qx = b2r(x, q_thresholds, N, C, H, W, H_pad, W_pad, KH, KW, H_stride, W_stride); 
++    double tp0=tp_now();
++    int64_t *qx = b2r(x, q_thresholds, N, C, H, W, H_pad, W_pad, KH, KW, H_stride, W_stride);
++    double tp1=tp_now();
+        
+     // Bitwise GEMM and PReLU activation
+     int C_pack = (C + cntbits - 1) / cntbits; // Channels afterbit-packing
+     int K = C_pack * KH * KW;
+     float* y = mm_bnn(qx, q_weights, N, OH, OW, KN, K, C * KH * KW, prelu_alpha);
++    fprintf(stderr, "TP %d %d %d %d %d %.4f %.4f\n", N, C, H, KN, H_stride, tp1-tp0, tp_now()-tp1);
+ 
+     free(qx);
+ 
