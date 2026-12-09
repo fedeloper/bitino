@@ -16,6 +16,7 @@ says otherwise; emulated timings are never used.
 | Table 3 (zoo by task, agreement with fp64) | `results/models/*.json`, `results/devices.json`, `registry/` | `tools/validate_model.py` |
 | Table 4 (phones) | `results/devices.json` | `tools/collect_device_info.py` |
 | Table 5 (ImageNet top-1, full validation set) | the development log (not published) | `tools/accuracy_full_val.py` |
+| Section 5.2, accuracy on the other test sets (CIFAR-10/100, MNIST, GTSRB, GLUE dev) | the development log (not published) | `tools/accuracy_testsets.py` |
 | Table 6 (LCE, TensorFlow Lite) | `reports/h2h/*/summary.json`, `docs/comparison-lce-tflite.md` | `scripts/h2h_lce_tflite.sh` |
 | Table 7 (daBNN, whole networks) | `reports/h2h_dabnn/*`, `docs/comparison-dabnn.md` | `scripts/h2h_dabnn.sh` |
 | Table 8 (TABv2) | `reports/h2h_tabv2/*`, `docs/comparison-tabv2.md` | `scripts/h2h_tabv2.sh` |
