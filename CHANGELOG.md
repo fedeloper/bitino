@@ -5,6 +5,12 @@ All notable changes to Bitino. Dates are UTC.
 ## Unreleased
 
 ### Added
+- **Sources of the paper's numbers** ([docs/paper-sources.md](docs/paper-sources.md)): every table and figure of the
+  Bitino article mapped to its data, the measured values of the cost analysis (binary convolution throughput, binary vs
+  int8 and fp32 MAC cost, profile shares, vector issue slots, int8-activation cost), and the reports and tools behind
+  them (`reports/cores/`, `reports/layers/`, `reports/energy/estimate.*`, `reports/screen_threshold/`, `reports/slack/`,
+  `benchmarks/slack/`, `tools/energy_estimate.py`, `tools/screen_threshold_study.py`, `tools/paper_pareto.py`,
+  `tools/layer_bench.py`).
 - **Comparison with TABv2** (IEEE TVLSI 2026), per layer on ReActNet-18's 16 binary convolutions, 1 thread: Bitino
   is 3.4× faster on the Cortex-X3, 2.3× on the A715, 3.7× on the A510 (OnePlus Open), 2.4× on the Cortex-A75
   (moto e13) and 3.3× on x86 AVX2, and faster on every shape. TABv2 runs its own code at a pinned commit; its correctness test passes on every core. ([docs/comparison-tabv2.md](docs/comparison-tabv2.md), `scripts/h2h_tabv2.sh`, `reports/h2h_tabv2/`)

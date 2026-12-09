@@ -1,0 +1,1424 @@
+{
+ "method": "Estimated CPU charge and energy per inference on the OnePlus Open, from the phone's vendor power profile.\n\n  python3 tools/energy_estimate.py [--voltage 3.87] [--out reports/energy]\n\nMethod (an ESTIMATE, not a measurement):\n  * The power profile (/odm/etc/power_profile/power_profile.xml, saved in\n    reports/energy/oneplus_open_cph2551_odm_power_profile.xml) gives, per CPU cluster and clock step, the current one\n    active core draws (cpu.core_power.clusterN, mA). Android's battery statistics use the same table.\n  * Each head-to-head run (reports/h2h/*/summary.json) is 1 thread pinned to one core at the clock recorded in its\n    plan (reference_cap_khz, which matches a profile step exactly). Charge per inference = I(cluster, clock) x latency;\n    energy = charge x the battery's nominal voltage (--voltage, an assumption: the phone reports only the present\n    voltage, not the nominal one).\n  * Only the core's own current is counted: no DRAM, no other cores, no screen. On the same core and clock the\n    runtimes' energy ratios therefore equal their latency ratios; what the estimate adds is the absolute scale and the\n    comparison across cores.",
+ "voltage_v_assumed": 3.87,
+ "rows": [
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-alexnet",
+   "runtime": "bitino_all",
+   "latency_ms": 5.44392286,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.3901478049666667,
+   "energy_mj": 5.435539218795601
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-alexnet",
+   "runtime": "lce",
+   "latency_ms": 7.79144,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.5583865333333333,
+   "energy_mj": 7.7794411824
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet28",
+   "runtime": "bitino_all",
+   "latency_ms": 21.1704292,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 1.5172140926666666,
+   "energy_mj": 21.137826739032
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet28",
+   "runtime": "lce",
+   "latency_ms": 29.4373,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 2.1096731666666666,
+   "energy_mj": 29.391966558
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet37",
+   "runtime": "bitino_all",
+   "latency_ms": 24.3021885,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 1.7416568424999999,
+   "energy_mj": 24.264763129709998
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet37",
+   "runtime": "lce",
+   "latency_ms": 33.4916,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 2.400231333333333,
+   "energy_mj": 33.440022936
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet37-dilated",
+   "runtime": "bitino_all",
+   "latency_ms": 44.2886907,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 3.1740228335,
+   "energy_mj": 44.220486116322
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet37-dilated",
+   "runtime": "lce",
+   "latency_ms": 56.5756,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 4.054584666666667,
+   "energy_mj": 56.488473576000004
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet45",
+   "runtime": "bitino_all",
+   "latency_ms": 32.8298052,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 2.3528027060000003,
+   "energy_mj": 32.77924729999201
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet45",
+   "runtime": "lce",
+   "latency_ms": 42.746,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 3.0634633333333334,
+   "energy_mj": 42.68017116000001
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-resnet-e18",
+   "runtime": "bitino_all",
+   "latency_ms": 10.3696572,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.743158766,
+   "energy_mj": 10.353687927912
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-resnet-e18",
+   "runtime": "lce",
+   "latency_ms": 15.7479,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 1.1285995,
+   "energy_mj": 15.723648234
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-birealnet",
+   "runtime": "bitino_all",
+   "latency_ms": 10.3140791,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.7391756688333334,
+   "energy_mj": 10.298195418186001
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-birealnet",
+   "runtime": "lce",
+   "latency_ms": 15.6584,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 1.1221853333333334,
+   "energy_mj": 15.634286064000001
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-quicknet",
+   "runtime": "bitino_all",
+   "latency_ms": 7.3371114,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.525826317,
+   "energy_mj": 7.325812248444001
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-quicknet",
+   "runtime": "lce",
+   "latency_ms": 8.570780000000001,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.6142392333333334,
+   "energy_mj": 8.557580998800002
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-quicknet-large",
+   "runtime": "bitino_all",
+   "latency_ms": 13.2060115,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.9464308241666667,
+   "energy_mj": 13.18567424229
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-quicknet-large",
+   "runtime": "lce",
+   "latency_ms": 15.2101,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 1.0900571666666667,
+   "energy_mj": 15.186676446000002
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-quicknet-small",
+   "runtime": "bitino_all",
+   "latency_ms": 4.65687184,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.33374248186666666,
+   "energy_mj": 4.6497002573664
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-quicknet-small",
+   "runtime": "lce",
+   "latency_ms": 5.32782,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.3818271,
+   "energy_mj": 5.3196151571999994
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-xnornet",
+   "runtime": "bitino_all",
+   "latency_ms": 7.82322188,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.5606642347333334,
+   "energy_mj": 7.811174118304801
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-xnornet",
+   "runtime": "lce",
+   "latency_ms": 13.5964,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.9744086666666666,
+   "energy_mj": 13.575461543999998
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-alexnet",
+   "runtime": "tflite_fp32",
+   "latency_ms": 37.5342,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 2.6899509999999998,
+   "energy_mj": 37.476397332
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-alexnet",
+   "runtime": "tflite_int8",
+   "latency_ms": 8.495379999999999,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.6088355666666666,
+   "energy_mj": 8.4822971148
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet28",
+   "runtime": "tflite_fp32",
+   "latency_ms": 143.096,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 10.255213333333334,
+   "energy_mj": 142.87563216
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet28",
+   "runtime": "tflite_int8",
+   "latency_ms": 42.6226,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 3.0546196666666665,
+   "energy_mj": 42.556961195999996
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet37",
+   "runtime": "tflite_fp32",
+   "latency_ms": 176.406,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 12.64243,
+   "energy_mj": 176.13433476
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet37",
+   "runtime": "tflite_int8",
+   "latency_ms": 52.1879,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 3.740132833333333,
+   "energy_mj": 52.107530634
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet37-dilated",
+   "runtime": "tflite_fp32",
+   "latency_ms": 306.672,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 21.978160000000003,
+   "energy_mj": 306.19972512000004
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet37-dilated",
+   "runtime": "tflite_int8",
+   "latency_ms": 87.2466,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 6.252673000000001,
+   "energy_mj": 87.11224023600002
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet45",
+   "runtime": "tflite_fp32",
+   "latency_ms": 247.637,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 17.747318333333332,
+   "energy_mj": 247.25563902
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-densenet45",
+   "runtime": "tflite_int8",
+   "latency_ms": 72.2365,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 5.176949166666668,
+   "energy_mj": 72.12525579000001
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-resnet-e18",
+   "runtime": "tflite_fp32",
+   "latency_ms": 69.96039999999999,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 5.013828666666666,
+   "energy_mj": 69.85266098399998
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-binary-resnet-e18",
+   "runtime": "tflite_int8",
+   "latency_ms": 18.6809,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 1.3387978333333332,
+   "energy_mj": 18.652131414
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-birealnet",
+   "runtime": "tflite_fp32",
+   "latency_ms": 69.7346,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 4.997646333333333,
+   "energy_mj": 69.627208716
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-birealnet",
+   "runtime": "tflite_int8",
+   "latency_ms": 18.5499,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 1.3294095000000001,
+   "energy_mj": 18.521333154
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-quicknet",
+   "runtime": "tflite_fp32",
+   "latency_ms": 70.2494,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 5.034540333333333,
+   "energy_mj": 70.14121592400001
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-quicknet",
+   "runtime": "tflite_int8",
+   "latency_ms": 17.9958,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 1.289699,
+   "energy_mj": 17.968086468000003
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-quicknet-large",
+   "runtime": "tflite_fp32",
+   "latency_ms": 136.472,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 9.780493333333334,
+   "energy_mj": 136.26183312000003
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-quicknet-large",
+   "runtime": "tflite_int8",
+   "latency_ms": 34.528400000000005,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 2.4745353333333338,
+   "energy_mj": 34.47522626400001
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-quicknet-small",
+   "runtime": "tflite_fp32",
+   "latency_ms": 45.3324,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 3.248822,
+   "energy_mj": 45.262588104
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-quicknet-small",
+   "runtime": "tflite_int8",
+   "latency_ms": 11.451799999999999,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.8207123333333333,
+   "energy_mj": 11.434164228
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-xnornet",
+   "runtime": "tflite_fp32",
+   "latency_ms": 48.881800000000005,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 3.503195666666667,
+   "energy_mj": 48.806522028
+  },
+  {
+   "core": "Cortex-X3",
+   "model": "larq-zoo-xnornet",
+   "runtime": "tflite_int8",
+   "latency_ms": 11.2789,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0,
+   "charge_uah": 0.8083211666666666,
+   "energy_mj": 11.261530494
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-alexnet",
+   "runtime": "bitino_all",
+   "latency_ms": 12.8325906,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.36359006699999996,
+   "energy_mj": 5.065536813444
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-alexnet",
+   "runtime": "lce",
+   "latency_ms": 14.9162,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.4226256666666666,
+   "energy_mj": 5.8880207879999995
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-alexnet",
+   "runtime": "tflite_fp32",
+   "latency_ms": 74.9222,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 2.1227956666666667,
+   "energy_mj": 29.574789228
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-alexnet",
+   "runtime": "tflite_int8",
+   "latency_ms": 16.399,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.4646383333333334,
+   "energy_mj": 6.47334126
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet28",
+   "runtime": "bitino_all",
+   "latency_ms": 49.282323,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 1.3963324849999998,
+   "energy_mj": 19.453704181019997
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet28",
+   "runtime": "lce",
+   "latency_ms": 55.4687,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 1.5716131666666666,
+   "energy_mj": 21.895714637999998
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet28",
+   "runtime": "tflite_fp32",
+   "latency_ms": 308.381,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 8.737461666666666,
+   "energy_mj": 121.73031593999998
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet28",
+   "runtime": "tflite_int8",
+   "latency_ms": 88.0072,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 2.4935373333333333,
+   "energy_mj": 34.739962128
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet37",
+   "runtime": "bitino_all",
+   "latency_ms": 56.7718844,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 1.6085367246666666,
+   "energy_mj": 22.410133648056004
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet37",
+   "runtime": "lce",
+   "latency_ms": 63.6959,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 1.8047171666666668,
+   "energy_mj": 25.143319566000002
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet37",
+   "runtime": "tflite_fp32",
+   "latency_ms": 380.248,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 10.773693333333334,
+   "energy_mj": 150.09909552
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet37",
+   "runtime": "tflite_int8",
+   "latency_ms": 108.705,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 3.079975,
+   "energy_mj": 42.9102117
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet37-dilated",
+   "runtime": "bitino_all",
+   "latency_ms": 102.687131,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 2.909468711666667,
+   "energy_mj": 40.534718090940004
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet37-dilated",
+   "runtime": "lce",
+   "latency_ms": 113.963,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 3.228951666666666,
+   "energy_mj": 44.98575462
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet37-dilated",
+   "runtime": "tflite_fp32",
+   "latency_ms": 670.301,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 18.99186166666667,
+   "energy_mj": 264.59461674000005
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet37-dilated",
+   "runtime": "tflite_int8",
+   "latency_ms": 186.324,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 5.279180000000001,
+   "energy_mj": 73.54953576000001
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet45",
+   "runtime": "bitino_all",
+   "latency_ms": 76.1611449,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 2.1578991055,
+   "energy_mj": 30.063850337826
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet45",
+   "runtime": "lce",
+   "latency_ms": 84.7589,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 2.4015021666666665,
+   "energy_mj": 33.457728186
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet45",
+   "runtime": "tflite_fp32",
+   "latency_ms": 536.329,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 15.195988333333332,
+   "energy_mj": 211.71050946
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-densenet45",
+   "runtime": "tflite_int8",
+   "latency_ms": 152.567,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 4.322731666666667,
+   "energy_mj": 60.224297580000005
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-resnet-e18",
+   "runtime": "bitino_all",
+   "latency_ms": 24.4740542,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.6934315356666667,
+   "energy_mj": 9.660888154908
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-resnet-e18",
+   "runtime": "lce",
+   "latency_ms": 29.693,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.8413016666666667,
+   "energy_mj": 11.72101482
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-resnet-e18",
+   "runtime": "tflite_fp32",
+   "latency_ms": 145.035,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 4.109325,
+   "energy_mj": 57.251115899999995
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-binary-resnet-e18",
+   "runtime": "tflite_int8",
+   "latency_ms": 37.4138,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 1.0600576666666668,
+   "energy_mj": 14.768723412000002
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-birealnet",
+   "runtime": "bitino_all",
+   "latency_ms": 24.3565708,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.6901028393333334,
+   "energy_mj": 9.614512757592001
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-birealnet",
+   "runtime": "lce",
+   "latency_ms": 29.545,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.8371083333333333,
+   "energy_mj": 11.662593300000001
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-birealnet",
+   "runtime": "tflite_fp32",
+   "latency_ms": 144.836,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 4.1036866666666665,
+   "energy_mj": 57.17256264
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-birealnet",
+   "runtime": "tflite_int8",
+   "latency_ms": 37.1996,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 1.0539886666666667,
+   "energy_mj": 14.684170104000001
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-quicknet",
+   "runtime": "bitino_all",
+   "latency_ms": 17.4079739,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.4932259271666666,
+   "energy_mj": 6.871623617285999
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-quicknet",
+   "runtime": "lce",
+   "latency_ms": 18.3888,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.521016,
+   "energy_mj": 7.258794912
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-quicknet",
+   "runtime": "tflite_fp32",
+   "latency_ms": 147.684,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 4.18438,
+   "energy_mj": 58.29678216
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-quicknet",
+   "runtime": "tflite_int8",
+   "latency_ms": 37.14,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 1.0523,
+   "energy_mj": 14.660643600000002
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-quicknet-large",
+   "runtime": "bitino_all",
+   "latency_ms": 31.4784395,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.8918891191666667,
+   "energy_mj": 12.42579920823
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-quicknet-large",
+   "runtime": "lce",
+   "latency_ms": 32.987300000000005,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.9346401666666668,
+   "energy_mj": 13.021406802000001
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-quicknet-large",
+   "runtime": "tflite_fp32",
+   "latency_ms": 289.566,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 8.204369999999999,
+   "energy_mj": 114.30328283999998
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-quicknet-large",
+   "runtime": "tflite_int8",
+   "latency_ms": 70.5424,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 1.9987013333333334,
+   "energy_mj": 27.845906976000002
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-quicknet-small",
+   "runtime": "bitino_all",
+   "latency_ms": 10.7952573,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.30586562349999996,
+   "energy_mj": 4.261319866602
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-quicknet-small",
+   "runtime": "lce",
+   "latency_ms": 11.545200000000001,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.327114,
+   "energy_mj": 4.557352248
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-quicknet-small",
+   "runtime": "tflite_fp32",
+   "latency_ms": 93.5443,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 2.6504218333333336,
+   "energy_mj": 36.925676982000006
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-quicknet-small",
+   "runtime": "tflite_int8",
+   "latency_ms": 23.9267,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.6779231666666666,
+   "energy_mj": 9.444825558
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-xnornet",
+   "runtime": "bitino_all",
+   "latency_ms": 18.6662385,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.5288767575,
+   "energy_mj": 7.368310985489999
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-xnornet",
+   "runtime": "lce",
+   "latency_ms": 24.1339,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.6837938333333333,
+   "energy_mj": 9.526615686
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-xnornet",
+   "runtime": "tflite_fp32",
+   "latency_ms": 98.5073,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 2.791040166666667,
+   "energy_mj": 38.884771602
+  },
+  {
+   "core": "Cortex-A715",
+   "model": "larq-zoo-xnornet",
+   "runtime": "tflite_int8",
+   "latency_ms": 22.012900000000002,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0,
+   "charge_uah": 0.6236988333333334,
+   "energy_mj": 8.689372146000002
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-alexnet",
+   "runtime": "bitino_all",
+   "latency_ms": 28.7688917,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.4075592990833333,
+   "energy_mj": 5.6781161548290005
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-alexnet",
+   "runtime": "lce",
+   "latency_ms": 33.6791,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.47712058333333335,
+   "energy_mj": 6.6472439670000005
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-alexnet",
+   "runtime": "tflite_fp32",
+   "latency_ms": 167.362,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 2.3709616666666666,
+   "energy_mj": 33.03223794
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-alexnet",
+   "runtime": "tflite_int8",
+   "latency_ms": 39.963800000000006,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.5661538333333334,
+   "energy_mj": 7.887655206000002
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet28",
+   "runtime": "bitino_all",
+   "latency_ms": 108.500413,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 1.5370891841666667,
+   "energy_mj": 21.414726513810002
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet28",
+   "runtime": "lce",
+   "latency_ms": 141.471,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 2.0041725,
+   "energy_mj": 27.92213127
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet28",
+   "runtime": "tflite_fp32",
+   "latency_ms": 704.744,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 9.983873333333333,
+   "energy_mj": 139.09532328
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet28",
+   "runtime": "tflite_int8",
+   "latency_ms": 212.412,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 3.00917,
+   "energy_mj": 41.923756440000005
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet37",
+   "runtime": "bitino_all",
+   "latency_ms": 124.173524,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 1.7591249233333333,
+   "energy_mj": 24.50812843188
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet37",
+   "runtime": "lce",
+   "latency_ms": 161.747,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 2.2914158333333337,
+   "energy_mj": 31.924005390000005
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet37",
+   "runtime": "tflite_fp32",
+   "latency_ms": 878.208,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 12.44128,
+   "energy_mj": 173.33191296
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet37",
+   "runtime": "tflite_int8",
+   "latency_ms": 260.58,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 3.69155,
+   "energy_mj": 51.430674599999996
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet37-dilated",
+   "runtime": "bitino_all",
+   "latency_ms": 224.683085,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 3.1830103708333333,
+   "energy_mj": 44.345700486450006
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet37-dilated",
+   "runtime": "lce",
+   "latency_ms": 279.656,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 3.9617933333333335,
+   "energy_mj": 55.19570472
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet37-dilated",
+   "runtime": "tflite_fp32",
+   "latency_ms": 1547.5,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 21.922916666666666,
+   "energy_mj": 305.430075
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet37-dilated",
+   "runtime": "tflite_int8",
+   "latency_ms": 445.94,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 6.317483333333333,
+   "energy_mj": 88.01517779999999
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet45",
+   "runtime": "bitino_all",
+   "latency_ms": 164.423974,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 2.3293396316666666,
+   "energy_mj": 32.45235974838
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet45",
+   "runtime": "lce",
+   "latency_ms": 214.909,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 3.044544166666667,
+   "energy_mj": 42.41658933
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet45",
+   "runtime": "tflite_fp32",
+   "latency_ms": 1255.05,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 17.779875,
+   "energy_mj": 247.7092185
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-densenet45",
+   "runtime": "tflite_int8",
+   "latency_ms": 365.5,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 5.1779166666666665,
+   "energy_mj": 72.138735
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-resnet-e18",
+   "runtime": "bitino_all",
+   "latency_ms": 54.7748167,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.7759765699166666,
+   "energy_mj": 10.810905572079001
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-resnet-e18",
+   "runtime": "lce",
+   "latency_ms": 70.9888,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 1.0056746666666665,
+   "energy_mj": 14.011059456
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-resnet-e18",
+   "runtime": "tflite_fp32",
+   "latency_ms": 340.502,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 4.823778333333333,
+   "energy_mj": 67.20487974000001
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-binary-resnet-e18",
+   "runtime": "tflite_int8",
+   "latency_ms": 88.085,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 1.2478708333333333,
+   "energy_mj": 17.38533645
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-birealnet",
+   "runtime": "bitino_all",
+   "latency_ms": 53.6406417,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.75990909075,
+   "energy_mj": 10.587053452329
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-birealnet",
+   "runtime": "lce",
+   "latency_ms": 70.0748,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.9927263333333333,
+   "energy_mj": 13.830663276
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-birealnet",
+   "runtime": "tflite_fp32",
+   "latency_ms": 340.285,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 4.820704166666666,
+   "energy_mj": 67.16205045
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-birealnet",
+   "runtime": "tflite_int8",
+   "latency_ms": 87.3304,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 1.2371806666666667,
+   "energy_mj": 17.236401048
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-quicknet",
+   "runtime": "bitino_all",
+   "latency_ms": 36.3861187,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.5154700149166667,
+   "energy_mj": 7.181528247818999
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-quicknet",
+   "runtime": "lce",
+   "latency_ms": 41.3475,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.58575625,
+   "energy_mj": 8.160756075
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-quicknet",
+   "runtime": "tflite_fp32",
+   "latency_ms": 349.85,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 4.9562083333333335,
+   "energy_mj": 69.04989450000001
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-quicknet",
+   "runtime": "tflite_int8",
+   "latency_ms": 84.8684,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 1.2023023333333331,
+   "energy_mj": 16.750476107999997
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-quicknet-large",
+   "runtime": "bitino_all",
+   "latency_ms": 65.1663331,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.9231897189166667,
+   "energy_mj": 12.861879163947
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-quicknet-large",
+   "runtime": "lce",
+   "latency_ms": 72.8902,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 1.0326111666666666,
+   "energy_mj": 14.386338773999999
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-quicknet-large",
+   "runtime": "tflite_fp32",
+   "latency_ms": 675.719,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 9.572685833333335,
+   "energy_mj": 133.36665903000002
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-quicknet-large",
+   "runtime": "tflite_int8",
+   "latency_ms": 162.407,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 2.3007658333333336,
+   "energy_mj": 32.054269590000004
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-quicknet-small",
+   "runtime": "bitino_all",
+   "latency_ms": 23.0839813,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.3270230684166667,
+   "energy_mj": 4.556085389181
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-quicknet-small",
+   "runtime": "lce",
+   "latency_ms": 25.7752,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.3651486666666667,
+   "energy_mj": 5.087251224000001
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-quicknet-small",
+   "runtime": "tflite_fp32",
+   "latency_ms": 230.802,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 3.269695,
+   "energy_mj": 45.553390740000005
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-quicknet-small",
+   "runtime": "tflite_int8",
+   "latency_ms": 53.917300000000004,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.7638284166666668,
+   "energy_mj": 10.641657501000001
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-xnornet",
+   "runtime": "bitino_all",
+   "latency_ms": 41.3946375,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.58642403125,
+   "energy_mj": 8.170059603375
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-xnornet",
+   "runtime": "lce",
+   "latency_ms": 55.9101,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.7920597500000001,
+   "energy_mj": 11.034976437000001
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-xnornet",
+   "runtime": "tflite_fp32",
+   "latency_ms": 218.58,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 3.09655,
+   "energy_mj": 43.1411346
+  },
+  {
+   "core": "Cortex-A510",
+   "model": "larq-zoo-xnornet",
+   "runtime": "tflite_int8",
+   "latency_ms": 52.841699999999996,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0,
+   "charge_uah": 0.74859075,
+   "energy_mj": 10.429366329
+  }
+ ],
+ "per_core": [
+  {
+   "core": "Cortex-X3",
+   "runtime": "bitino_all",
+   "models": 11,
+   "geomean_energy_mj": 12.800395074157302,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0
+  },
+  {
+   "core": "Cortex-X3",
+   "runtime": "lce",
+   "models": 11,
+   "geomean_energy_mj": 17.33698590001086,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0
+  },
+  {
+   "core": "Cortex-X3",
+   "runtime": "tflite_fp32",
+   "models": 11,
+   "geomean_energy_mj": 97.21849288241133,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0
+  },
+  {
+   "core": "Cortex-X3",
+   "runtime": "tflite_int8",
+   "models": 11,
+   "geomean_energy_mj": 25.718826516296264,
+   "clock_khz": 2227200.0,
+   "core_current_ma": 258.0
+  },
+  {
+   "core": "Cortex-A715",
+   "runtime": "bitino_all",
+   "models": 11,
+   "geomean_energy_mj": 11.887968492869849,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0
+  },
+  {
+   "core": "Cortex-A715",
+   "runtime": "lce",
+   "models": 11,
+   "geomean_energy_mj": 13.510134940958903,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0
+  },
+  {
+   "core": "Cortex-A715",
+   "runtime": "tflite_fp32",
+   "models": 11,
+   "geomean_energy_mj": 80.72020511478397,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0
+  },
+  {
+   "core": "Cortex-A715",
+   "runtime": "tflite_int8",
+   "models": 11,
+   "geomean_energy_mj": 20.771555771168575,
+   "clock_khz": 1785600.0,
+   "core_current_ma": 102.0
+  },
+  {
+   "core": "Cortex-A510",
+   "runtime": "bitino_all",
+   "models": 11,
+   "geomean_energy_mj": 12.929232807925997,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0
+  },
+  {
+   "core": "Cortex-A510",
+   "runtime": "lce",
+   "models": 11,
+   "geomean_energy_mj": 16.010312323486794,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0
+  },
+  {
+   "core": "Cortex-A510",
+   "runtime": "tflite_fp32",
+   "models": 11,
+   "geomean_energy_mj": 93.75875877296613,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0
+  },
+  {
+   "core": "Cortex-A510",
+   "runtime": "tflite_int8",
+   "models": 11,
+   "geomean_energy_mj": 24.522264779971902,
+   "clock_khz": 2016000.0,
+   "core_current_ma": 51.0
+  }
+ ]
+}
